@@ -49,3 +49,6 @@ playwright-report/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Avis du site en local (développement)
+.data/

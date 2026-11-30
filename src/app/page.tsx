@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { AidSearch } from "@/components/aid-search";
 import { AidHighlights } from "@/components/home-discovery";
+import { FeedbackBoard } from "@/components/feedback-board";
 
 type SearchPrompt = { text: string; href: string; image: string };
 
@@ -48,7 +49,10 @@ export default function HomePage() {
           <p className="hero-label">Occitanie · Aides et ressources</p>
           <h1>Des aides et des ressources<br />pour les mamans solos</h1>
           <p className="hero-intro">Des infos fiables, des associations, des bons plans et des idées pour le quotidien.</p>
-          <div className="hero-search-wrap"><AidSearch /><p className="search-note">Choisis un département dans le menu pour adapter les résultats.</p></div>
+          <div className="hero-search-row">
+            <div className="hero-search-wrap"><AidSearch /><p className="search-note">Choisis un département dans le menu pour adapter les résultats.</p></div>
+            <FeedbackBoard />
+          </div>
         </div>
       </div>
       <a className="photo-credit" href="https://unsplash.com/photos/a-woman-and-a-child-sitting-on-a-couch-EpV68ofNijM" target="_blank" rel="noopener noreferrer">Photo Helena Lopes / Unsplash</a>
