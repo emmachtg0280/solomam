@@ -5,6 +5,7 @@ import { publishedAids } from "@/lib/aids";
 import { TerritoryMark } from "@/components/territory-mark";
 import { useTerritory } from "@/components/territory-provider";
 import { aidMatchesTerritory, territoryLabel, territoryPriority } from "@/lib/territories";
+import { AidTitle } from "@/components/aid-title";
 
 export function AidHighlights() {
   const { territory } = useTerritory();
@@ -24,7 +25,7 @@ export function AidHighlights() {
       </div>
       {featuredAids.length ? <div className="aid-preview-results">
         {featuredAids.map((aid) => <Link href={`/aides/${aid.slug}`} className="aid-preview-card" key={aid.id}>
-          <strong>{aid.name}</strong>
+          <strong><AidTitle name={aid.name} /></strong>
           <span className="aid-preview-description">{aid.description}</span>
           <div className="aid-preview-card-footer"><TerritoryMark coverage={aid.coverage} compact /><span className="verified-mini">Information vérifiée</span></div>
         </Link>)}

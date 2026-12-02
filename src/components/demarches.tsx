@@ -7,6 +7,7 @@ import { aids, publishedAids } from "@/lib/aids";
 import { readSavedAidIds, setAidSaved, subscribeSavedAids } from "@/lib/saved-aids.mjs";
 import { publishedServices } from "@/lib/services";
 import { readSavedServiceIds, setServiceSaved, subscribeSavedServices } from "@/lib/saved-services.mjs";
+import { AidTitle } from "@/components/aid-title";
 
 const validAidIds = aids.map(({ id }) => id);
 const validServiceIds = publishedServices.filter(({ allowFavorite }) => allowFavorite).map(({ id }) => id);
@@ -33,7 +34,7 @@ export function Demarches() {
     {storageError && <p role="alert">Le navigateur n’a pas pu modifier cette liste. Vérifiez ses réglages de stockage.</p>}
     {unavailableCount > 0 && <p className="muted">{unavailableCount === 1 ? "Une aide enregistrée n’est pas consultable" : `${unavailableCount} aides enregistrées ne sont pas consultables`} publiquement car les fiches sont en cours de vérification. {unavailableCount === 1 ? "Son identifiant reste conservé" : "Leurs identifiants restent conservés"} dans cette liste locale.</p>}
     {items.length ? <><h2 className="favorites-section-heading">Aides</h2><div className="track-list">{items.map((aid) => <article className="track-card" key={aid.id}>
-      <h2><Link href={`/aides/${aid.slug}`}>{aid.name}</Link></h2>
+      <h2><Link href={`/aides/${aid.slug}`}><AidTitle name={aid.name} /></Link></h2>
       <p>{aid.description}</p>
       {aid.steps.length > 0 && <>
         <h3>Étapes de la demande</h3>
@@ -50,7 +51,7 @@ export function Demarches() {
     </article>)}</div></> : null}
     {serviceItems.length ? <><h2 className="favorites-section-heading">Ressources</h2><div className="resource-grid">{serviceItems.map((service) => <article className={"resource-card" + (service.cardImage ? " resource-card-with-image" : " resource-card-no-image")} key={service.id}>
       {service.cardImage ? <span className={`resource-card-image${service.cardImageFit === "contain" ? " resource-card-image-contain" : ""}`} style={{ backgroundImage: 'url("' + service.cardImage + '")' }} aria-hidden="true" /> : null}
-      <div className="resource-card-copy"><h3><Link href={`/services/${service.slug}`}>{service.name}</Link></h3><p>{service.description}</p><div className="resource-card-footer"><Link className="resource-card-link" href={`/services/${service.slug}`}>Voir la fiche</Link><Button type="button" variant="ghost" aria-label={`Retirer ${service.name} des favoris`} onClick={() => removeService(service.id)}>Retirer</Button></div></div>
+      <div className="resource-card-copy"><h3><Link href={`/services/${service.slug}`}><AidTitle name={service.name} /></Link></h3><p>{service.description}</p><div className="resource-card-footer"><Link className="resource-card-link" href={`/services/${service.slug}`}>Voir la fiche</Link><Button type="button" variant="ghost" aria-label={`Retirer ${service.name} des favoris`} onClick={() => removeService(service.id)}>Retirer</Button></div></div>
     </article>)}</div></> : null}
     {!items.length && !serviceItems.length && <div className="empty-state">
       <h2>Aucun favori enregistré</h2><p>Parcours les aides et les ressources, puis enregistre celles que tu veux retrouver.</p><Link className="button button-dark" href="/aides">Parcourir les aides</Link>

@@ -194,19 +194,72 @@ create policy "Published fact provenance is readable" on public.aid_fact_sources
     )
   );
 
--- Avis publics sur le site (bouton « Améliorer le site »).
+-- Avis publics sur le site (bouton « Améliorons Solomam ensemble »).
+-- Appliqué au projet Supabase « Solomam » (migration site_feedback_with_votes).
 -- Masquer un avis : passer status à 'hidden' depuis le tableau de bord.
 create table if not exists public.site_feedback (
   id uuid primary key default gen_random_uuid(),
   author text check (author is null or char_length(author) <= 40),
   message text not null check (char_length(message) between 5 and 1000),
-  page text,
+  page text check (page is null or char_length(page) <= 200),
   status text not null default 'published' check (status in ('published', 'hidden')),
+  agree_count integer not null default 0,
   created_at timestamptz not null default now()
 );
 
 create index if not exists site_feedback_published_idx
-  on public.site_feedback (created_at desc) where status = 'published';
+  on public.site_feedback (agree_count desc, created_at desc) where status = 'published';
 
--- Accès uniquement via la route serveur /api/avis (clé service) : aucun accès public direct.
 alter table public.site_feedback enable row level security;
+
+-- Lecture : avis publiés. Écriture : ajout seul, publié et sans soutien.
+create policy "site_feedback_read_published" on public.site_feedback
+  for select to anon, authenticated using (status = 'published');
+create policy "site_feedback_insert" on public.site_feedback
+  for insert to anon, authenticated with check (status = 'published' and agree_count = 0);
+
+-- Soutiens « Moi aussi » : un par navigateur et par avis, sans accès direct.
+create table if not exists public.site_feedback_agreements (
+  feedback_id uuid not null references public.site_feedback(id) on delete cascade,
+  voter_id text not null check (char_length(voter_id) between 8 and 64),
+  created_at timestamptz not null default now(),
+  primary key (feedback_id, voter_id)
+);
+
+alter table public.site_feedback_agreements enable row level security;
+
+create or replace function public.toggle_feedback_agreement(p_feedback_id uuid, p_voter_id text)
+returns table (agree_count integer, agreed boolean)
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_agreed boolean;
+begin
+  if char_length(p_voter_id) not between 8 and 64 then
+    raise exception 'invalid voter';
+  end if;
+  if not exists (select 1 from public.site_feedback f where f.id = p_feedback_id and f.status = 'published') then
+    raise exception 'not found';
+  end if;
+
+  delete from public.site_feedback_agreements a
+    where a.feedback_id = p_feedback_id and a.voter_id = p_voter_id;
+  if found then
+    v_agreed := false;
+  else
+    insert into public.site_feedback_agreements (feedback_id, voter_id) values (p_feedback_id, p_voter_id);
+    v_agreed := true;
+  end if;
+
+  update public.site_feedback f
+    set agree_count = (select count(*) from public.site_feedback_agreements a where a.feedback_id = p_feedback_id)
+    where f.id = p_feedback_id;
+
+  return query select f.agree_count, v_agreed from public.site_feedback f where f.id = p_feedback_id;
+end;
+$$;
+
+revoke all on function public.toggle_feedback_agreement(uuid, text) from public;
+grant execute on function public.toggle_feedback_agreement(uuid, text) to anon, authenticated;

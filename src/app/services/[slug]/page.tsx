@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getService, publishedServices } from "@/lib/services";
 import { ServiceFavoriteButton } from "@/components/service-favorite-button";
+import { AidTitle } from "@/components/aid-title";
 
 export function generateStaticParams() { return publishedServices.map(({ slug }) => ({ slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
@@ -15,7 +16,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     : { href: "/famille", label: "Famille & enfants" };
   return <main className="container page"><article className="detail-layout">
     <Link className="back-link" href={parentRubric.href}>Retour à {parentRubric.label}</Link>
-    <h1 className="detail-title">{service.name}</h1><p className="detail-description">{service.description}</p>
+    <h1 className="detail-title"><AidTitle name={service.name} /></h1><p className="detail-description">{service.description}</p>
     {service.allowFavorite && <section className="save-aid-panel service-save-panel" aria-label="Favoris"><div><p className="eyebrow">Favoris</p><p className="muted">Retrouve cette ressource plus tard.</p></div><ServiceFavoriteButton serviceId={service.id} /></section>}
     <section className="detail-section"><h2>Public concerné</h2><p>{service.audience}</p></section>
     <section className="detail-section"><h2>Territoire et accès</h2><p>{service.coverage}</p><p>{service.accessConditions}</p></section>

@@ -6,6 +6,7 @@ import { publishedServices } from "@/lib/services";
 import type { ServiceRubric } from "@/lib/services";
 import { useTerritory } from "@/components/territory-provider";
 import { ServiceFavoriteButton } from "@/components/service-favorite-button";
+import { AidTitle } from "@/components/aid-title";
 
 function matchesTerritory(coverage: string, territory: string) {
   const normalized = coverage.toLocaleLowerCase("fr");
@@ -38,7 +39,7 @@ export function ServicesCatalogue({ initialQuery = "", rubric }: { initialQuery?
       {service.cardImage ? <span className={`resource-card-image${service.cardImageFit === "contain" ? " resource-card-image-contain" : ""}`} style={{ backgroundImage: 'url("' + service.cardImage + '")' }} aria-hidden="true" /> : null}
       <div className="resource-card-copy">
         <div className="resource-card-heading"><span className="resource-kind">{serviceKindLabel(service.kind)}</span>{service.allowFavorite && <ServiceFavoriteButton serviceId={service.id} compact />}</div>
-        <h2><Link href={`/services/${service.slug}`}>{service.name}</Link></h2>
+        <h2><Link href={`/services/${service.slug}`}><AidTitle name={service.name} /></Link></h2>
         <p>{service.description}</p>
         <Link className="resource-card-footer" href={`/services/${service.slug}`}><span className="resource-location" title={service.coverage}>{service.coverage}</span><span className="resource-card-link">Voir la fiche</span></Link>
       </div>
