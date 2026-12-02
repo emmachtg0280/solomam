@@ -464,9 +464,16 @@ body { background: var(--paper); color: var(--ink); font-family: "DM Sans", "Tre
 .home-hero .hero-copy { max-width: none; }
 .hero-search-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
 .hero-search-row .hero-search-wrap { flex: 1 1 680px; }
-.feedback-trigger { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 8px; min-height: 58px; padding: 0 22px; border: 1px solid rgb(255 255 255 / 55%); border-radius: 999px; background: rgb(0 0 0 / 28%); color: #fff; font-size: 14px; font-weight: 700; backdrop-filter: blur(6px); transition: background 150ms ease, border-color 150ms ease; }
-.feedback-trigger:hover { border-color: #fff; background: rgb(0 0 0 / 45%); }
+.feedback-trigger { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 12px; min-height: 58px; padding: 7px 22px 7px 9px; border: 0; border-radius: 999px; background: #fff; color: var(--ink); text-align: left; box-shadow: 0 10px 30px rgb(0 0 0 / 25%); transition: transform 150ms ease, box-shadow 150ms ease; }
+.feedback-trigger:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgb(0 0 0 / 32%); }
 .feedback-trigger:focus-visible { outline: 3px solid #fff; }
+.feedback-trigger-text { display: flex; flex-direction: column; line-height: 1.2; }
+.feedback-trigger-text strong { font-size: 14px; font-weight: 800; }
+.feedback-trigger-text span { color: var(--muted); font-size: 12px; }
+.feedback-avatars { display: inline-flex; }
+.feedback-avatars .feedback-avatar { width: 34px; height: 34px; border: 2px solid #fff; font-size: 13px; }
+.feedback-avatars .feedback-avatar + .feedback-avatar { margin-left: -11px; }
+.feedback-avatar { display: inline-grid; flex: 0 0 auto; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: #3a302a; font-size: 12px; font-weight: 800; }
 .feedback-dialog { width: min(460px, calc(100% - 24px)); max-height: min(680px, calc(100dvh - 24px)); margin: auto 24px 24px auto; padding: 0; border: 1px solid var(--line); border-radius: 20px; background: #fff; color: var(--ink); box-shadow: 0 24px 60px rgb(20 16 12 / 22%); }
 .feedback-dialog::backdrop { background: rgb(0 0 0 / 35%); }
 .feedback-panel { display: flex; flex-direction: column; height: min(680px, calc(100dvh - 26px)); }
@@ -475,9 +482,10 @@ body { background: var(--paper); color: var(--ink); font-family: "DM Sans", "Tre
 .feedback-header p { margin: 4px 0 0; color: var(--muted); font-size: 13px; line-height: 1.4; }
 .feedback-close { width: 34px; height: 34px; flex: 0 0 auto; border: 0; border-radius: 50%; background: var(--surface-soft); color: var(--ink); font-size: 20px; line-height: 1; }
 .feedback-thread { display: flex; flex: 1; flex-direction: column; gap: 10px; margin: 0; padding: 16px 20px; overflow-y: auto; list-style: none; background: #faf9f8; }
-.feedback-item { align-self: flex-start; max-width: 88%; padding: 10px 14px; border: 1px solid var(--line); border-radius: 16px 16px 16px 4px; background: #fff; }
-.feedback-item p { margin: 0; font-size: 14px; line-height: 1.45; white-space: pre-line; overflow-wrap: anywhere; }
-.feedback-item span { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; }
+.feedback-item { display: flex; align-items: flex-end; gap: 8px; max-width: 92%; }
+.feedback-bubble { padding: 10px 14px; border: 1px solid var(--line); border-radius: 16px 16px 16px 4px; background: #fff; }
+.feedback-bubble p { margin: 0; font-size: 14px; line-height: 1.45; white-space: pre-line; overflow-wrap: anywhere; }
+.feedback-bubble span { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; }
 .feedback-empty { margin: auto; color: var(--muted); font-size: 13px; text-align: center; }
 .feedback-form { padding: 12px 16px 14px; border-top: 1px solid var(--line); }
 .feedback-form textarea, .feedback-form input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font: inherit; font-size: 14px; }
@@ -491,7 +499,6 @@ body { background: var(--paper); color: var(--ink); font-family: "DM Sans", "Tre
 @media (max-width: 900px) {
   .hero-search-row { flex-direction: column; gap: 14px; }
   .hero-search-row .hero-search-wrap { flex: none; width: 100%; max-width: 680px; }
-  .feedback-trigger { min-height: 44px; padding: 0 16px; font-size: 13px; }
 }
 @media (max-width: 700px) {
   .feedback-dialog { width: 100%; max-width: 100%; max-height: 92dvh; margin: auto 0 0; border-radius: 20px 20px 0 0; }

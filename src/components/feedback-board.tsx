@@ -7,6 +7,14 @@ import { usePathname } from "next/navigation";
 type Feedback = { id: string; author: string | null; message: string; createdAt: string };
 
 const MAX_LENGTH = 1000;
+const avatarColors = ["#e8c4b0", "#c9d7c3", "#d6cbe6", "#f1d9a6"];
+
+function Avatar({ name, index }: { name: string | null; index: number }) {
+  const initial = name?.trim().charAt(0).toUpperCase() || "";
+  const color = avatarColors[(initial.charCodeAt(0) || index) % avatarColors.length];
+  return <span className="feedback-avatar" style={{ background: color }} aria-hidden="true">{initial || "♡"}</span>;
+}
+
 const dateFormat = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short" });
 
 export function FeedbackBoard() {
@@ -36,6 +44,14 @@ export function FeedbackBoard() {
     dialogRef.current?.showModal();
     void load();
   }
+
+  const recentAuthors = items.slice(0, 3);
+  const countLabel = items.length === 0 ? "Sois la première à donner ton avis" : `${items.length} avis de mamans · ajoute le tien`;
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- chargement initial du compteur
+    void load();
+  }, []);
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
@@ -72,15 +88,21 @@ export function FeedbackBoard() {
 
   return <>
     <button type="button" className="feedback-trigger" onClick={open} aria-haspopup="dialog">
-      <span aria-hidden="true">💬</span> Améliorer le site
+      <span className="feedback-avatars" aria-hidden="true">
+        {(recentAuthors.length ? recentAuthors : [null, null, null]).map((item, index) => <Avatar key={item?.id ?? index} name={item?.author ?? null} index={index} />)}
+      </span>
+      <span className="feedback-trigger-text">
+        <strong>Améliorons Solomam ensemble</strong>
+        <span>{countLabel}</span>
+      </span>
     </button>
 
     <dialog ref={dialogRef} className="feedback-dialog" aria-labelledby="feedback-title" onClick={(event) => { if (event.target === dialogRef.current) dialogRef.current.close(); }}>
       <div className="feedback-panel">
         <header className="feedback-header">
           <div>
-            <h2 id="feedback-title">Améliorer Solomam</h2>
-            <p>Une idée, un manque, un bug ? Les avis sont publics et lus par l’équipe.</p>
+            <h2 id="feedback-title">Améliorons Solomam ensemble</h2>
+            <p>Lis ce que les autres mamans proposent et ajoute ton idée. On lit tout et on en tient compte.</p>
           </div>
           <button type="button" className="feedback-close" onClick={() => dialogRef.current?.close()} aria-label="Fermer">×</button>
         </header>
@@ -89,9 +111,12 @@ export function FeedbackBoard() {
           {status === "loading" && items.length === 0 && <li className="feedback-empty">Chargement…</li>}
           {status === "error" && items.length === 0 && <li className="feedback-empty">Les avis ne peuvent pas être affichés pour le moment.</li>}
           {status === "idle" && items.length === 0 && <li className="feedback-empty">Aucun avis pour l’instant. Sois la première.</li>}
-          {thread.map((item) => <li key={item.id} className="feedback-item">
-            <p>{item.message}</p>
-            <span>{item.author ?? "Anonyme"} · {dateFormat.format(new Date(item.createdAt))}</span>
+          {thread.map((item, index) => <li key={item.id} className="feedback-item">
+            <Avatar name={item.author} index={index} />
+            <div className="feedback-bubble">
+              <p>{item.message}</p>
+              <span>{item.author ?? "Anonyme"} · {dateFormat.format(new Date(item.createdAt))}</span>
+            </div>
           </li>)}
         </ol>
 
