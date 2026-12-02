@@ -22,7 +22,7 @@ export default async function AidPage({ params }: { params: Promise<{ slug: stri
   return <main className="container page"><article className="detail-layout">
     <Link className="back-link" href="/aides">Toutes les aides</Link>
     <div className="detail-topline"><TerritoryMark coverage={aid.coverage} /></div>
-    <h1 className="detail-title"><AidTitle name={aid.name} /></h1>
+    <h1 className="detail-title"><AidTitle name={aid.name} coverage={aid.coverage} /></h1>
     <p className="detail-description">{aid.description}</p>
     <AidActions aid={aid} />
 

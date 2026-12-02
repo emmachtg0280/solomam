@@ -25,7 +25,7 @@ export function AidHighlights() {
       </div>
       {featuredAids.length ? <div className="aid-preview-results">
         {featuredAids.map((aid) => <Link href={`/aides/${aid.slug}`} className="aid-preview-card" key={aid.id}>
-          <strong><AidTitle name={aid.name} /></strong>
+          <strong><AidTitle name={aid.name} coverage={aid.coverage} /></strong>
           <span className="aid-preview-description">{aid.description}</span>
           <div className="aid-preview-card-footer"><TerritoryMark coverage={aid.coverage} compact /><span className="verified-mini">Information vérifiée</span></div>
         </Link>)}
