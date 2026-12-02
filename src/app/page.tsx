@@ -3,6 +3,7 @@ import Image from "next/image";
 import { AidSearch } from "@/components/aid-search";
 import { AidHighlights } from "@/components/home-discovery";
 import { FeedbackBoard } from "@/components/feedback-board";
+import { HeroTerritory } from "@/components/hero-territory";
 
 type SearchPrompt = { text: string; href: string; image: string };
 
@@ -46,11 +47,11 @@ export default function HomePage() {
       <div className="hero-photo" role="img" aria-label="Une mère et son enfant dans leur salon" />
       <div className="container hero-content">
         <div className="hero-copy">
-          <p className="hero-label">Occitanie · Aides et ressources</p>
+          <HeroTerritory />
           <h1>Des aides et des ressources<br />pour les mamans solos</h1>
           <p className="hero-intro">Des infos fiables, des associations, des bons plans et des idées pour le quotidien.</p>
           <div className="hero-search-row">
-            <div className="hero-search-wrap"><AidSearch /><p className="search-note">Choisis un département dans le menu pour adapter les résultats.</p></div>
+            <div className="hero-search-wrap"><AidSearch /></div>
             <FeedbackBoard />
           </div>
         </div>

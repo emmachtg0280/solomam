@@ -517,3 +517,7 @@ body { background: var(--paper); color: var(--ink); font-family: "DM Sans", "Tre
 .title-tag-prefix { background: #eaf0ff; color: #1648c4; }
 h1 .title-tag, .detail-title .title-tag { min-height: 28px; padding: 2px 13px; font-size: 15px; }
 h1 .title-tags { margin-left: 12px; }
+
+/* Cartes sans territoire (aides nationales) : pas de pied vide */
+.aid-card, .aid-preview-card { min-height: 0; }
+.aid-card-bottom:empty, .aid-preview-card-footer:empty, .detail-topline:empty { display: none; }
