@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { AidActions } from "@/components/aid-actions";
 import { TerritoryMark } from "@/components/territory-mark";
 import { publishedAids, getAid } from "@/lib/aids";
+import { AidTitle } from "@/components/aid-title";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return publishedAids.map(({ slug }) => ({ slug })); }
@@ -21,7 +22,7 @@ export default async function AidPage({ params }: { params: Promise<{ slug: stri
   return <main className="container page"><article className="detail-layout">
     <Link className="back-link" href="/aides">Toutes les aides</Link>
     <div className="detail-topline"><TerritoryMark coverage={aid.coverage} /></div>
-    <h1 className="detail-title">{aid.name}</h1>
+    <h1 className="detail-title"><AidTitle name={aid.name} /></h1>
     <p className="detail-description">{aid.description}</p>
     <AidActions aid={aid} />
 

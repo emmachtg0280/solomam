@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { useTerritory } from "@/components/territory-provider";
 import { aidMatchesTerritory, departmentCoverages, territoryLabel, territoryPriority } from "@/lib/territories";
 import { TerritoryMark } from "@/components/territory-mark";
+import { AidTitle } from "@/components/aid-title";
 
 export function Personalization() {
   const { territory, setTerritory } = useTerritory();
@@ -20,7 +21,7 @@ export function Personalization() {
       <label>Où cherches-tu ?<Select value={territory} onChange={(event) => setTerritory(event.target.value)}><option value="occitanie">Toute l’Occitanie</option>{departmentCoverages.map((coverage) => <option key={coverage} value={coverage}>{territoryLabel[coverage]}</option>)}<option value="all">Partout en France</option></Select></label>
       <Button variant="primary" type="submit">Voir les aides disponibles</Button>
     </form>
-    {showResults && <section className="detail-section guided-results" aria-live="polite"><h2>{matches.length} piste{matches.length === 1 ? "" : "s"} à regarder</h2>{matches.length ? <div className="aid-grid">{matches.map((aid) => <Link className="aid-card" key={aid.id} href={`/aides/${aid.slug}`}><div><h3>{aid.name}</h3><p>{aid.description}</p></div><TerritoryMark coverage={aid.coverage} compact /></Link>)}</div> : <p>Aucune aide publiée ne correspond à ces filtres. Essaie d’élargir le territoire.</p>}</section>}
+    {showResults && <section className="detail-section guided-results" aria-live="polite"><h2>{matches.length} piste{matches.length === 1 ? "" : "s"} à regarder</h2>{matches.length ? <div className="aid-grid">{matches.map((aid) => <Link className="aid-card" key={aid.id} href={`/aides/${aid.slug}`}><div><h3><AidTitle name={aid.name} /></h3><p>{aid.description}</p></div><TerritoryMark coverage={aid.coverage} compact /></Link>)}</div> : <p>Aucune aide publiée ne correspond à ces filtres. Essaie d’élargir le territoire.</p>}</section>}
     <p className="note">Ce parcours aide à repérer des pistes, mais ne calcule pas ton éligibilité. Vérifie les conditions sur chaque fiche et auprès de l’organisme.</p>
   </main>;
 }

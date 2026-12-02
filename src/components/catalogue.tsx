@@ -9,6 +9,7 @@ import { TerritoryMark } from "@/components/territory-mark";
 import { useTerritory } from "@/components/territory-provider";
 import { aidMatchesTerritory, territoryPriority } from "@/lib/territories";
 import type { Aid } from "@/lib/types";
+import { AidTitle } from "@/components/aid-title";
 
 function aidSort(a: Aid, b: Aid, selectedTerritory: string) {
   const priority = selectedTerritory === "occitanie" || selectedTerritory === "all"
@@ -45,7 +46,7 @@ export function Catalogue({ initialQuery = "" }: { initialQuery?: string }) {
     <p className="filter-hint">Le territoire se règle dans le menu en haut de page. Un département affiche aussi les aides d’Occitanie et de France.</p>
     <div className="results-heading"><p className="result-count" aria-live="polite"><strong>{results.length}</strong> aide{results.length === 1 ? "" : "s"} publiée{results.length === 1 ? "" : "s"}</p>{(query || organization !== "Toutes") && <button className="reset-link" onClick={clearFilters}>Réinitialiser la recherche</button>}</div>
     {results.length ? <div className="aid-grid">{results.map((aid) => <Link className="aid-card" href={`/aides/${aid.slug}`} key={aid.id}>
-      <div><h2>{aid.name}</h2><p>{aid.description}</p></div>
+      <div><h2><AidTitle name={aid.name} /></h2><p>{aid.description}</p></div>
       <div className="aid-card-bottom"><TerritoryMark coverage={aid.coverage} compact /><span className="verified-mini">Information vérifiée</span></div>
     </Link>)}</div> : <div className="empty-state"><h2>Aucune aide publiée ne correspond</h2><p>{pendingCount > 0 && organization === "Toutes" && !query.trim() ? `${pendingCount} dispositifs ont été recensés. Leurs fiches restent masquées pendant la vérification des règles, démarches et sources officielles.` : "Change tes mots-clés ou ton organisme pour élargir la recherche."}</p><Button type="button" variant="secondary" onClick={clearFilters}>Effacer la recherche</Button></div>}
     <footer className="footer">Les informations sont à confirmer auprès des organismes responsables. <Link href="/demarches">Retrouver mes favoris</Link>.</footer>
