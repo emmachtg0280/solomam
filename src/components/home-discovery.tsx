@@ -20,14 +20,14 @@ export function AidHighlights() {
   return <section className="aid-preview-section" id="coups-de-pouce">
     <div className="aid-preview-container">
       <div className="aid-preview-heading">
-        <div><p className="eyebrow">Des informations fiables, plus faciles à comprendre</p><h2>Aides & budget</h2><p>Une première sélection de dispositifs, avec leurs conditions et leurs sources.</p></div>
+        <div><p className="eyebrow">Des informations fiables, plus faciles à comprendre</p><h2>Aides & budget</h2><p>Une première sélection de dispositifs, avec leurs conditions. Informations vérifiées auprès des sources officielles.</p></div>
         <Link className="button button-secondary" href="/aides">Voir toutes les aides</Link>
       </div>
       {featuredAids.length ? <div className="aid-preview-results">
         {featuredAids.map((aid) => <Link href={`/aides/${aid.slug}`} className="aid-preview-card" key={aid.id}>
           <strong><AidTitle name={aid.name} coverage={aid.coverage} /></strong>
           <span className="aid-preview-description">{aid.description}</span>
-          <div className="aid-preview-card-footer"><TerritoryMark coverage={aid.coverage} compact /><span className="verified-mini">Information vérifiée</span></div>
+          <div className="aid-preview-card-footer"><TerritoryMark coverage={aid.coverage} compact /></div>
         </Link>)}
       </div> : <p className="empty-state">Aucune aide publiée n’est encore disponible pour ce territoire.</p>}
       <p className="aid-preview-note"><span aria-hidden="true">✓</span> Les informations sont sourcées. Pense à confirmer ta situation auprès de l’organisme.</p>
