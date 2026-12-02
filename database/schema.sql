@@ -193,3 +193,20 @@ create policy "Published fact provenance is readable" on public.aid_fact_sources
       where f.id = fact_id and a.publication_status = 'published'
     )
   );
+
+-- Avis publics sur le site (bouton « Améliorer le site »).
+-- Masquer un avis : passer status à 'hidden' depuis le tableau de bord.
+create table if not exists public.site_feedback (
+  id uuid primary key default gen_random_uuid(),
+  author text check (author is null or char_length(author) <= 40),
+  message text not null check (char_length(message) between 5 and 1000),
+  page text,
+  status text not null default 'published' check (status in ('published', 'hidden')),
+  created_at timestamptz not null default now()
+);
+
+create index if not exists site_feedback_published_idx
+  on public.site_feedback (created_at desc) where status = 'published';
+
+-- Accès uniquement via la route serveur /api/avis (clé service) : aucun accès public direct.
+alter table public.site_feedback enable row level security;
