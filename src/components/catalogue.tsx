@@ -10,6 +10,7 @@ import { useTerritory } from "@/components/territory-provider";
 import { aidMatchesTerritory, territoryPriority } from "@/lib/territories";
 import type { Aid } from "@/lib/types";
 import { AidTitle } from "@/components/aid-title";
+import { RubricHero } from "@/components/rubric-hero";
 
 function aidSort(a: Aid, b: Aid, selectedTerritory: string) {
   const priority = selectedTerritory === "occitanie" || selectedTerritory === "all"
@@ -34,8 +35,8 @@ export function Catalogue({ initialQuery = "" }: { initialQuery?: string }) {
 
   const clearFilters = () => { setQuery(""); setOrganization("Toutes"); };
 
-  return <main className="container page catalogue-page">
-    <div className="catalogue-intro"><h1 className="page-heading">Aides & budget</h1><p>Aides financières, logement, emploi et formation, avec leurs conditions et les liens des organismes. Informations vérifiées auprès des sources officielles.</p></div>
+  return <main className="rubric-page rubric-aides"><div className="container page catalogue-page">
+    <RubricHero tone="aides" title="Aides & budget" intro="Aides financières, logement, emploi et formation, avec leurs conditions et les liens des organismes." search={false} />
     <div className="catalogue-toolbar" aria-label="Filtres du catalogue">
       <Input className="search-field" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Rechercher une aide, un besoin…" aria-label="Rechercher une aide" />
       <Select value={organization} onChange={(event) => setOrganization(event.target.value)} aria-label="Filtrer par organisme">
@@ -50,5 +51,5 @@ export function Catalogue({ initialQuery = "" }: { initialQuery?: string }) {
       <div className="aid-card-bottom"><TerritoryMark coverage={aid.coverage} compact /></div>
     </Link>)}</div> : <div className="empty-state"><h2>Aucune aide publiée ne correspond</h2><p>{pendingCount > 0 && organization === "Toutes" && !query.trim() ? `${pendingCount} dispositifs ont été recensés. Leurs fiches restent masquées pendant la vérification des règles, démarches et sources officielles.` : "Change tes mots-clés ou ton organisme pour élargir la recherche."}</p><Button type="button" variant="secondary" onClick={clearFilters}>Effacer la recherche</Button></div>}
     <footer className="footer">Les informations sont à confirmer auprès des organismes responsables. <Link href="/demarches">Retrouver mes favoris</Link>.</footer>
-  </main>;
+  </div></main>;
 }

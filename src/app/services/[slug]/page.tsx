@@ -11,9 +11,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params; const service = getService(slug); if (!service) notFound();
-  const parentRubric = service.rubric === "droits-demarches" ? { href: "/droits-demarches", label: "Droits & démarches" }
+  const parentRubric = service.rubric === "droits-demarches" ? { href: "/accompagnement", label: "Accompagnement" }
     : service.rubric === "vie-quotidienne" ? { href: "/vie-a-soi", label: "Vie quotidienne" }
-    : { href: "/famille", label: "Famille & enfants" };
+    : { href: "/accompagnement", label: "Accompagnement" };
   return <main className="container page"><article className="detail-layout">
     <Link className="back-link" href={parentRubric.href}>Retour à {parentRubric.label}</Link>
     <h1 className="detail-title"><AidTitle name={service.name} /></h1><p className="detail-description">{service.description}</p>

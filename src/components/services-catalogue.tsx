@@ -26,13 +26,14 @@ function serviceKindLabel(kind: string) {
   return kind === "private-platform" ? "Service privé" : kind === "association" ? "Association" : kind === "public-directory" ? "Répertoire public" : "Service public";
 }
 
-export function ServicesCatalogue({ initialQuery = "", rubric }: { initialQuery?: string; rubric: ServiceRubric }) {
+export function ServicesCatalogue({ initialQuery = "", rubric }: { initialQuery?: string; rubric: ServiceRubric | ServiceRubric[] }) {
   const { territory } = useTerritory();
   const services = useMemo(() => publishedServices.filter((service) => {
     const normalized = normalize(initialQuery.trim());
     const resourceText = normalize(`${service.name} ${service.description} ${service.category} ${service.organization} ${service.rubric}`);
     const matchesQuery = !normalized || normalized.split(/\s+/).some((word) => word.length > 2 && resourceText.includes(word));
-    return service.rubric === rubric && matchesTerritory(service.coverage, territory) && matchesQuery;
+    const rubrics = Array.isArray(rubric) ? rubric : [rubric];
+    return rubrics.includes(service.rubric) && matchesTerritory(service.coverage, territory) && matchesQuery;
   }), [initialQuery, rubric, territory]);
 
   return services.length ? <div className="resource-grid">{services.map((service) => <article className={"resource-card" + (service.cardImage ? " resource-card-with-image" : " resource-card-no-image")} key={service.id}>

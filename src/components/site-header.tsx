@@ -52,8 +52,7 @@ export function SiteHeader() {
       <Link className="wordmark" href="/" aria-label="Solomam, accueil">solomam</Link>
       <nav className="main-nav" aria-label="Rubriques principales">
         <Link href="/aides" aria-current={pathname.startsWith("/aides") || pathname.startsWith("/travail-argent") ? "page" : undefined}>Aides &amp; budget</Link>
-        <Link href="/droits-demarches" aria-current={pathname.startsWith("/droits-demarches") ? "page" : undefined}>Droits &amp; démarches</Link>
-        <Link href="/famille" aria-current={pathname.startsWith("/famille") ? "page" : undefined}>Famille &amp; enfants</Link>
+        <Link href="/accompagnement" aria-current={pathname.startsWith("/accompagnement") ? "page" : undefined}>Accompagnement</Link>
         <Link href="/vie-a-soi" aria-current={pathname.startsWith("/vie-a-soi") ? "page" : undefined}>Vie quotidienne</Link>
       </nav>
       <div className="nav-actions">

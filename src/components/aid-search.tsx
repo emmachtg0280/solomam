@@ -19,7 +19,7 @@ function getSearchDestination(value: string): SearchDestination {
   const normalized = normalize(query);
 
   if (/\b(droit|droits|demarche|demarches|juridique|cidff)\b/.test(normalized)) {
-    return { label: "Droits & démarches", href: `/droits-demarches${searchParam("CIDFF")}` };
+    return { label: "Accompagnement", href: `/accompagnement${searchParam("CIDFF")}` };
   }
 
   if (/\b(emploi|travail|formation|budget|facture|chomage|salaire|fin du mois|revenus?)\b/.test(normalized)) {
@@ -34,7 +34,7 @@ function getSearchDestination(value: string): SearchDestination {
 
   if (/\b(enfant|enfants|fille|fils|bebe|garde|parent|famille|separation|mediation|coparentalite|ecole|scolaire|entraide|reseau|reseaux|mamans solos)\b/.test(normalized)) {
     const term = /separation|mediation/.test(normalized) ? "médiation" : /mamans solos/.test(normalized) ? "solo" : /entraide|reseau/.test(normalized) ? "entraide" : "enfant";
-    return { label: "Famille & enfants", href: `/famille${searchParam(term)}` };
+    return { label: "Accompagnement", href: `/accompagnement${searchParam(term)}` };
   }
 
   if (/\b(cosmetique|cosmetiques|produit|produits|prix|reduction|reductions|bon plan|bons plans|sante|bien etre|soin|soins)\b/.test(normalized)) {
@@ -43,7 +43,7 @@ function getSearchDestination(value: string): SearchDestination {
   }
 
   if (/\b(association|associations|organisme)\b/.test(normalized)) {
-    return { label: "Famille & enfants", href: `/famille${searchParam("entraide")}` };
+    return { label: "Accompagnement", href: `/accompagnement${searchParam("entraide")}` };
   }
 
   return { label: "Aides & budget", href: `/aides${searchParam(query)}` };
@@ -63,7 +63,7 @@ export function AidSearch({ compact = false }: { compact?: boolean }) {
   return <>
     <form className={`aid-search${compact ? " aid-search-compact" : ""}`} onSubmit={submit} role="search">
       <label className="visually-hidden" htmlFor={compact ? "aid-search-compact" : "aid-search-home"}>Rechercher une aide ou une ressource</label>
-      <input id={compact ? "aid-search-compact" : "aid-search-home"} value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Une aide, un sujet, un organisme…" />
+      <input id={compact ? "aid-search-compact" : "aid-search-home"} value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Cherche une aide, une association, un service…" />
       <button type="submit">Rechercher</button>
     </form>
     {!compact && destination && <p className="search-route-hint" aria-live="polite">Ta recherche ira dans <strong>{destination.label}</strong></p>}
