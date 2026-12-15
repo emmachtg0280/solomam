@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Lora:wght@600;700&family=Mrs+Saint+Delafield&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600&family=Lora:wght@600;700&family=Mrs+Saint+Delafield&display=swap');
 @import "tailwindcss";
 
 :root {
@@ -697,3 +697,13 @@ h1, h2, h3, .page-heading, .detail-title, .section-heading-row h2, .aid-card h2,
 .rubric-hero .page-heading { color: var(--title-on-photo); font-weight: 500; }
 .aid-preview-heading .button, .resource-favorite-control .button { border-radius: var(--radius-square); }
 .home-hero h1 { font-size: clamp(32px, 3.9vw, 54px); }
+
+/* Titres en condensée grasse (Anton), terracotta soutenu, crème sur les photos */
+:root { --title: #9c3f1e; --font-title: "Anton", "Impact", "Arial Narrow", sans-serif; }
+.home-hero h1, .rubric-entry strong, .aid-preview-heading h2, .ambiance h2, .page-heading, .detail-title, .section-heading-row h2, .rubric-hero .page-heading { font-family: var(--font-title); font-weight: 400; letter-spacing: 0; line-height: 1; text-transform: uppercase; }
+.home-hero h1 { font-size: clamp(42px, 5.4vw, 78px); }
+.rubric-hero .page-heading { font-size: clamp(46px, 6vw, 80px); }
+.rubric-entry strong { font-size: 30px; }
+.aid-preview-heading h2 { font-size: clamp(34px, 3.6vw, 48px); }
+.ambiance h2 { font-size: 34px; }
+.accent-script { font-family: "Mrs Saint Delafield", cursive; }
