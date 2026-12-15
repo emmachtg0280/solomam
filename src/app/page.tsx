@@ -73,7 +73,7 @@ export default function HomePage() {
       <div className="container hero-content">
         <div className="hero-copy">
           <h1>Aides, accompagnement<br />et vie quotidienne</h1>
-          <p className="hero-intro">Pour les femmes qui élèvent seules leurs enfants. Hérault, puis toute l’Occitanie.</p>
+          <p className="hero-intro">Pour les femmes badass qui élèvent seules leurs enfants. En Occitanie d’abord, puis partout en France.</p>
           <div className="hero-search-wrap"><AidSearch /></div>
         </div>
         <div className="hero-bubbles" aria-hidden="true">
