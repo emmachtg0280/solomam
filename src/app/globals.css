@@ -695,3 +695,5 @@ h1, h2, h3, .page-heading, .detail-title, .section-heading-row h2, .aid-card h2,
 :root { --title: #b8502c; --title-on-photo: #f4e4a8; }
 .home-hero h1, .rubric-entry strong, .aid-preview-heading h2, .ambiance h2, .page-heading, .detail-title, .section-heading-row h2 { color: var(--title); font-weight: 500; }
 .rubric-hero .page-heading { color: var(--title-on-photo); font-weight: 500; }
+.aid-preview-heading .button, .resource-favorite-control .button { border-radius: var(--radius-square); }
+.home-hero h1 { font-size: clamp(32px, 3.9vw, 54px); }
