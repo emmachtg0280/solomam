@@ -30,6 +30,13 @@ function list(value: string | null | undefined): Record<string, string>[] {
   try { return JSON.parse(value ?? "[]") ?? []; } catch { return []; }
 }
 
+// "+33467516500" devient "04 67 51 65 00".
+function frenchPhone(value: string | undefined) {
+  if (!value) return null;
+  const match = value.replace(/\s/g, "").match(/^\+33([1-9]\d{8})$/);
+  return match ? `0${match[1]}`.replace(/(\d{2})(?=\d)/g, "$1 ") : value;
+}
+
 export async function GET(request: Request) {
   const query = (new URL(request.url).searchParams.get("q") ?? "").trim().slice(0, 60);
   const matches = query ? findCommunes(query) : [];
@@ -46,6 +53,8 @@ export async function GET(request: Request) {
     const typeById = new Map<string, Type>();
     for (const row of competence) for (const id of list(row.id_service_local) as unknown as string[]) typeById.set(id, row.code_type_service_local as Type);
 
+    const closeness = (insee: string | null) => insee === commune.inseeCode ? 2 : epciByInsee.get(insee ?? "") === commune.epciCode ? 1 : 0;
+
     const contacts = found.map((item) => {
       const address = list(item.adresse).find((entry) => entry.type_adresse === "Adresse");
       return {
@@ -53,16 +62,16 @@ export async function GET(request: Request) {
         insee: item.code_insee_commune,
         name: item.nom,
         address: address ? [address.complement2, address.numero_voie, `${address.code_postal} ${address.nom_commune}`].filter(Boolean).join(", ") : null,
-        phone: list(item.telephone)[0]?.valeur ?? null,
+        phone: frenchPhone(list(item.telephone)[0]?.valeur),
         url: item.url_service_public,
         updatedOn: item.date_modification?.slice(0, 10) ?? null,
       };
     })
       // France Services : la liste de compétence couvre tout le département, on garde l'intercommunalité.
       .filter((contact) => contact.type && (contact.type !== "france_services" || epciByInsee.get(contact.insee ?? "") === commune.epciCode))
-      .sort((a, b) => TYPES.indexOf(a.type) - TYPES.indexOf(b.type) || Number(b.insee === commune.inseeCode) - Number(a.insee === commune.inseeCode));
+      .sort((a, b) => TYPES.indexOf(a.type) - TYPES.indexOf(b.type) || closeness(b.insee) - closeness(a.insee));
 
-    const top = contacts.filter((contact, index) => contacts.slice(0, index).filter((other) => other.type === contact.type).length < 2);
+    const top = contacts.filter((contact, index) => contacts.slice(0, index).filter((other) => other.type === contact.type).length < (contact.type === "france_services" ? 2 : 1));
     return NextResponse.json({ commune: commune.communeName, contacts: top });
   } catch (error) {
     console.error("proches", error);
