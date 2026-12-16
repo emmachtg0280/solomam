@@ -43,17 +43,19 @@ function serviceKindLabel(kind: string) {
   return kind === "private-platform" ? "Service privé" : kind === "association" ? "Association" : kind === "public-directory" ? "Répertoire public" : "Service public";
 }
 
-export function ServicesCatalogue({ initialQuery = "", rubric }: { initialQuery?: string; rubric: ServiceRubric | ServiceRubric[] }) {
-  const { territory } = useTerritory();
+export function ServicesCatalogue({ initialQuery = "", rubric, commune, grouped = false }: { initialQuery?: string; rubric: ServiceRubric | ServiceRubric[]; commune?: string; grouped?: boolean }) {
+  const { territory: menuTerritory } = useTerritory();
+  // Une commune trouvée (Hérault en V1) prime sur le menu de territoire.
+  const territory = commune ? "34" : menuTerritory;
   const services = useMemo(() => publishedServices.filter((service) => {
     const normalized = normalize(initialQuery.trim());
     const resourceText = normalize(`${service.name} ${service.description} ${service.category} ${service.organization} ${service.rubric}`);
     const matchesQuery = !normalized || normalized.split(/\s+/).some((word) => word.length > 2 && resourceText.includes(word));
     const rubrics = Array.isArray(rubric) ? rubric : [rubric];
     return rubrics.includes(service.rubric) && matchesTerritory(service.coverage, territory) && matchesQuery;
-  }), [initialQuery, rubric, territory]);
+  }).sort((a, b) => commune ? Number(normalize(b.coverage).includes(normalize(commune))) - Number(normalize(a.coverage).includes(normalize(commune))) : 0), [initialQuery, rubric, territory, commune]);
 
-  return services.length ? <div className="resource-grid">{services.map((service) => { const photo = cardPhotos[service.slug] ?? service.cardImage; return <article className={"resource-card" + (photo ? " resource-card-with-image" : " resource-card-no-image")} key={service.id}>
+  const card = (service: (typeof services)[number]) => { const photo = cardPhotos[service.slug] ?? service.cardImage; return <article className={"resource-card" + (photo ? " resource-card-with-image" : " resource-card-no-image")} key={service.id}>
       {photo ? <span className="resource-card-image" style={{ backgroundImage: 'url("' + photo + '")' }} aria-hidden="true" /> : null}
       <div className="resource-card-copy">
         <div className="resource-card-heading"><span className="resource-kind">{serviceKindLabel(service.kind)}</span>{service.allowFavorite && <ServiceFavoriteButton serviceId={service.id} compact />}</div>
@@ -61,5 +63,17 @@ export function ServicesCatalogue({ initialQuery = "", rubric }: { initialQuery?
         <p>{service.description}</p>
         <Link className="resource-card-footer" href={`/services/${service.slug}`}><span className="resource-location" title={service.coverage}>{service.coverage}</span><span className="resource-card-link">Voir la fiche</span></Link>
       </div>
-    </article>; })}</div> : <div className="empty-state"><h2>Aucune ressource ne correspond à cette recherche</h2><p>Essaie un autre mot-clé ou change de rubrique.</p></div>;
+    </article>; };
+
+  // Avec une commune, l'antenne locale des solidarités est déjà dans « Qui peut t’aiguiller ».
+  const shown = commune ? services.filter((service) => service.slug !== "services-solidarites-herault") : services;
+
+  if (!shown.length) return <div className="empty-state"><h2>Aucune ressource ne correspond à cette recherche</h2><p>Essaie un autre mot-clé ou change de rubrique.</p></div>;
+  if (!grouped) return <div className="resource-grid">{shown.map(card)}</div>;
+
+  const groups: [ServiceRubric, string][] = [["droits-demarches", "Droits et démarches"], ["famille-enfants", "Enfants et parentalité"]];
+  return <>{groups.map(([key, title]) => {
+    const items = shown.filter((service) => service.rubric === key);
+    return items.length ? <section key={key} className="resource-group"><h3>{title}</h3><div className="resource-grid">{items.map(card)}</div></section> : null;
+  })}</>;
 }
