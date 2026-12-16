@@ -659,11 +659,30 @@ h1, h2, h3, .page-heading, .detail-title, .section-heading-row h2, .aid-card h2,
 .page-heading, .detail-title { font-weight: 400; letter-spacing: 0; text-transform: uppercase; }
 .footer { border-top: 0; font-size: 12px; }
 
+/* Hero : arrivée en cascade, bulles qui flottent, fond qui ondule */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-bubbles .bubble { animation: bubble-pop .9s cubic-bezier(.2, 1.5, .4, 1) var(--pop) backwards, bubble-float var(--float) ease-in-out infinite alternate; }
+  .bubble-1 { --pop: .15s; --float: 5.5s; --fx: 10px; --fy: -22px; }
+  .bubble-2 { --pop: .3s; --float: 4.2s; --fx: -14px; --fy: 24px; }
+  .bubble-3 { --pop: .45s; --float: 4.8s; --fx: 18px; --fy: 16px; }
+  .bubble-4 { --pop: .6s; --float: 3.4s; --fx: -20px; --fy: -18px; }
+  .bubble-5 { --pop: .75s; --float: 3s; --fx: 22px; --fy: 20px; }
+  .home-hero h1, .hero-intro, .hero-search-wrap { animation: hero-rise .8s ease-out backwards; }
+  .hero-intro { animation-delay: .15s; }
+  .hero-search-wrap { animation-delay: .3s; }
+  .hero-gradient { animation: hero-wave 9s ease-in-out infinite alternate; }
+}
+.hero-gradient { background-size: 135% 135% !important; background-repeat: no-repeat !important; background-position: 50% 50%; }
+@keyframes bubble-pop { from { scale: .3; opacity: 0; } }
+@keyframes bubble-float { from { transform: translate(0, 0) rotate(-2deg); } to { transform: translate(var(--fx), var(--fy)) rotate(3deg) scale(1.04); } }
+@keyframes hero-rise { from { opacity: 0; translate: 0 34px; } }
+@keyframes hero-wave { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
+
 /* Animations au défilement (navigateurs compatibles) */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .hero-bubbles .bubble { animation: bubble-drift linear both; animation-timeline: scroll(root); animation-range: 0 700px; }
-    .bubble-2 { --dx: -60px; --dy: -50px; } .bubble-3 { --dx: -40px; --dy: 60px; } .bubble-4 { --dx: -50px; --dy: -60px; } .bubble-5 { --dx: 50px; --dy: -40px; } .bubble-1 { --dx: 10px; --dy: 20px; }
+    .hero-bubbles .bubble { animation: bubble-pop .9s cubic-bezier(.2, 1.5, .4, 1) var(--pop) backwards, bubble-float var(--float) ease-in-out infinite alternate, bubble-drift linear both; animation-timeline: auto, auto, scroll(root); animation-range: normal, normal, 0 700px; }
+    .bubble-2 { --dx: -110px; --dy: -90px; } .bubble-3 { --dx: -80px; --dy: 110px; } .bubble-4 { --dx: -90px; --dy: -110px; } .bubble-5 { --dx: 90px; --dy: -80px; } .bubble-1 { --dx: 30px; --dy: 45px; }
     .rubric-entry { animation: rise-in ease-out both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
     .rubric-entry:nth-child(2) { animation-range: entry 8% cover 40%; }
     .rubric-entry:nth-child(3) { animation-range: entry 16% cover 45%; }
