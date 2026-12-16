@@ -3,7 +3,8 @@ import communes from "@/data/imports/geography/normalized/communes-occitanie.jso
 
 // Annuaire de l'administration (DILA), Licence Ouverte. V1 : Hérault uniquement.
 const API = "https://api-lannuaire.service-public.gouv.fr/api/explore/v2.1/catalog/datasets";
-const TYPES = ["ccas", "mairie", "caf", "france_services"] as const;
+// mds : Service départemental des solidarités (assistantes sociales).
+const TYPES = ["ccas", "mairie", "mds", "caf", "france_services"] as const;
 type Type = (typeof TYPES)[number];
 type Commune = (typeof communes)[number];
 const herault = communes.filter((commune) => commune.departmentCode === "34");
