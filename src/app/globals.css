@@ -712,3 +712,14 @@ h1, h2, h3, .page-heading, .detail-title, .section-heading-row h2, .aid-card h2,
 .resource-card-footer { display: none; }
 .resource-card { min-height: 0; }
 .resource-card-with-image .resource-card-image { flex: 0 0 190px; height: 190px; min-height: 190px; background-size: cover; }
+
+/* Qui peut m'aider près de chez moi */
+.nearby { margin: 0 0 40px; }
+.nearby h2 { margin: 0 0 6px; color: var(--title); font-family: var(--font-title); font-weight: 400; font-size: 34px; line-height: 1.1; text-transform: uppercase; }
+.nearby form { max-width: 560px; }
+.nearby-list, .nearby-choices { list-style: none; padding: 0; margin: 20px 0 8px; }
+.nearby-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.nearby-list li { display: flex; flex-direction: column; gap: 5px; padding: 18px; border: 1px solid var(--line); border-radius: 16px; }
+.nearby-list a { text-decoration: underline; }
+.nearby-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.nearby-choices button { min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 99px; background: var(--paper); cursor: pointer; }
