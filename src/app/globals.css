@@ -757,13 +757,13 @@ h1, h2, h3, .page-heading, .detail-title, .section-heading-row h2, .aid-card h2,
 .home .home-hero h1 { font-size: clamp(44px, 6.1vw, 88px); line-height: 1.18; }
 .home .hero-intro { max-width: 526px; margin: 32px 0; }
 .home .hero-search-wrap { max-width: 636px; }
-.home .hero-bubbles { grid-column: 8 / 13; grid-row: 1; height: 600px; }
+.home .hero-bubbles { grid-column: 8 / 13; grid-row: 1 / 3; height: 600px; }
 .home .bubble-1 { width: min(500px, 100%); height: auto; aspect-ratio: 1; left: auto; right: 0; top: 0; }
 .home .bubble-2 { width: 176px; height: 176px; left: auto; right: 0; top: 424px; }
 .home .bubble-3 { width: 112px; height: 112px; left: -30px; top: 464px; }
 .home .bubble-4 { width: 64px; height: 64px; left: -82px; top: 32px; }
 .home .bubble-5 { width: 40px; height: 40px; left: -130px; top: 112px; }
-.home .hero-feedback { left: calc((100% + var(--gutter)) * 7 / 12 + 38px); right: auto; bottom: 120px; rotate: 6deg; }
+.home .hero-feedback { position: static; grid-column: 1 / 8; grid-row: 2; justify-self: start; margin-top: 40px; rotate: 0deg; }
 
 /* Ruban terracotta incliné : rupture voulue du parcours */
 .home .search-inspiration { width: calc(100% + 240px); margin: -24px -120px 0; padding-block: 40px; background: #9c3f1e; rotate: -3deg; }
@@ -788,11 +788,11 @@ h1, h2, h3, .page-heading, .detail-title, .section-heading-row h2, .aid-card h2,
 @media (max-width: 1020px) {
   .home { --margin: 48px; }
   .home .hero-copy { grid-column: 1 / -1; }
-  .home .hero-bubbles { grid-column: 1 / -1; grid-row: 2; height: 300px; transform: none; }
+  .home .hero-bubbles { grid-column: 1 / -1; grid-row: 3; height: 300px; transform: none; }
   .home .bubble-1 { width: 300px; left: auto; right: 0; }
   .home .bubble-2 { width: 120px; height: 120px; top: 190px; right: 320px; }
   .home .bubble-3, .home .bubble-4, .home .bubble-5 { display: none; }
-  .home .hero-feedback { position: static; grid-column: 1 / -1; rotate: 0deg; margin-top: 24px; }
+  .home .hero-feedback { grid-column: 1 / -1; margin-top: 24px; }
   .home .rubric-aides strong { font-size: 64px; }
   .home .rubric-accompagnement strong, .home .rubric-vie strong { font-size: 36px; }
 }
@@ -813,4 +813,23 @@ h1, h2, h3, .page-heading, .detail-title, .section-heading-row h2, .aid-card h2,
   .home .rubric-accompagnement strong { font-size: 32px; }
   .home .rubric-vie strong { font-size: 24px; }
   .home .rubric-vie span { display: none; }
+}
+
+/* Tablette : bento sur 2 colonnes pour garder les titres lisibles */
+@media (max-width: 1020px) {
+  .home .rubric-entries { grid-template-columns: 1fr 1fr; grid-template-rows: 240px 180px 180px; }
+  .home .rubric-aides { grid-column: 1 / -1; grid-row: 1; }
+  .home .rubric-accompagnement { grid-column: 1 / -1; grid-row: 2; }
+  .home .rubric-vie { grid-column: 1; grid-row: 3; }
+  .rubric-visual { grid-column: 2; grid-row: 3; }
+}
+
+/* En-tête mobile : logo entier, les trois rubriques visibles sur une ligne */
+@media (max-width: 700px) {
+  .nav-row { column-gap: 8px; padding-inline: 14px; }
+  .wordmark { font-size: 26px; }
+  .territory-control select { width: 104px; padding-right: 22px; letter-spacing: .02em; }
+  .saved-link { font-size: 10px; letter-spacing: .04em; }
+  .nav-row .main-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 4px; }
+  .nav-row .main-nav a, .nav-row .main-nav a:hover, .nav-row .main-nav a[aria-current="page"] { justify-content: center; min-height: 36px; padding-inline: 2px; font-size: 10px; letter-spacing: .02em; text-align: center; white-space: normal; }
 }
