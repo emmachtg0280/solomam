@@ -10,12 +10,18 @@ export const rubricImages: Record<RubricTone, string> = {
   vie: cosmos("6002484d-40c6-493a-8760-ef390ef7a6c7"),
 };
 
+const rubricSearch: Record<RubricTone, { scope: string; placeholder: string }> = {
+  aides: { scope: "/aides", placeholder: "Cherche une aide, un besoin…" },
+  accompagnement: { scope: "/accompagnement", placeholder: "Cherche une association, une démarche…" },
+  vie: { scope: "/vie-a-soi", placeholder: "Cherche un bon plan, un soin, une ressource…" },
+};
+
 export function RubricHero({ tone, title, intro, search = true }: { tone: RubricTone; title: string; intro: string; search?: boolean }) {
   return <section className="rubric-hero" style={{ backgroundImage: `url("${rubricImages[tone]}")` }}>
     <div className="rubric-hero-copy">
       <h1 className="page-heading">{title}</h1>
       <p>{intro}</p>
-      {search && <div className="rubric-hero-search"><AidSearch compact /></div>}
+      {search && <div className="rubric-hero-search"><AidSearch compact {...rubricSearch[tone]} /></div>}
     </div>
   </section>;
 }

@@ -49,21 +49,22 @@ function getSearchDestination(value: string): SearchDestination {
   return { label: "Aides & budget", href: `/aides${searchParam(query)}` };
 }
 
-export function AidSearch({ compact = false }: { compact?: boolean }) {
+export function AidSearch({ compact = false, scope, placeholder = "Cherche une aide, une association, un service…" }: { compact?: boolean; scope?: string; placeholder?: string }) {
   const [query, setQuery] = useState("");
   const router = useRouter();
-  const destination = query.trim() ? getSearchDestination(query) : null;
+  const destination = query.trim() && !scope ? getSearchDestination(query) : null;
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const term = query.trim();
-    router.push(term ? getSearchDestination(term).href : "/aides");
+    if (scope) router.push(term ? `${scope}${searchParam(term)}` : scope);
+    else router.push(term ? getSearchDestination(term).href : "/aides");
   }
 
   return <>
     <form className={`aid-search${compact ? " aid-search-compact" : ""}`} onSubmit={submit} role="search">
       <label className="visually-hidden" htmlFor={compact ? "aid-search-compact" : "aid-search-home"}>Rechercher une aide ou une ressource</label>
-      <input id={compact ? "aid-search-compact" : "aid-search-home"} value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Cherche une aide, une association, un service…" />
+      <input id={compact ? "aid-search-compact" : "aid-search-home"} value={query} onChange={(event) => setQuery(event.target.value)} placeholder={placeholder} />
       <button type="submit">Rechercher</button>
     </form>
     {!compact && destination && <p className="search-route-hint" aria-live="polite">Ta recherche ira dans <strong>{destination.label}</strong></p>}
