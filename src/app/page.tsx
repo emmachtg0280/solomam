@@ -72,7 +72,7 @@ export default function HomePage() {
       <div className="hero-gradient" aria-hidden="true" />
       <div className="container hero-content">
         <div className="hero-copy">
-          <h1>Tes aides et ton soutien,<br />au même endroit</h1>
+          <h1>Tes aides<br />et ton soutien,<br />au même endroit</h1>
           <p className="hero-intro">Pour les super nanas qui élèvent seules leurs enfants. En Occitanie d’abord, puis partout en France.</p>
           <div className="hero-search-wrap"><AidSearch /></div>
         </div>
@@ -89,22 +89,20 @@ export default function HomePage() {
       <SearchPromptRow prompts={secondSearchPrompts} reverse />
     </section>
 
+    <section className="container catalogue-intro-home">
+      <h2>Un catalogue <span className="accent-script">sans compte</span></h2>
+      <p>Tout est consultable librement. Les parcours guidés restent optionnels.</p>
+    </section>
+
     <nav className="container rubric-entries" aria-label="Rubriques">
       {rubrics.map((rubric) => <Link key={rubric.href} href={rubric.href} className={`rubric-entry rubric-${rubric.tone}`}>
         <strong>{rubric.title}</strong>
         <span>{rubric.text}</span>
       </Link>)}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="rubric-visual" src={cosmos(photos.fenetre, 900)} alt="" loading="lazy" />
     </nav>
 
     <AidHighlights />
-
-    <section className="container ambiance">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="ambiance-visual" src={cosmos(photos.fenetre, 900)} alt="" loading="lazy" />
-      <div className="ambiance-copy">
-        <h2>Un catalogue <span className="accent-script">sans compte</span></h2>
-        <p>Tout est consultable librement. Les parcours guidés restent optionnels.</p>
-      </div>
-    </section>
   </main>;
 }

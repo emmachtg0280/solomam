@@ -744,3 +744,73 @@ h1, h2, h3, .page-heading, .detail-title, .section-heading-row h2, .aid-card h2,
 .nearby-scope { margin: -10px 0 18px; }
 .resource-group { margin-bottom: 32px; }
 .resource-group h3 { margin: 0 0 14px; font-size: 18px; }
+
+/* ===== Accueil : grille 12 colonnes (Figma « Grille & composition », déc. 2026) =====
+   12 colonnes, gouttière 24, marges 72 / 48 / 20. Base de 8 px pour les espacements.
+   Ce qui sort de la grille est voulu : petites bulles, badge d'avis incliné, ruban des recherches. */
+.home { --margin: 72px; --gutter: 24px; overflow-x: clip; }
+.home .container, .home .aid-preview-container { width: min(1296px, calc(100% - 2 * var(--margin))); }
+
+/* Hero asymétrique : texte sur 7 colonnes, bulles sur 5 */
+.home .hero-content { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); gap: 0 var(--gutter); min-height: 0; padding-block: 48px 120px; }
+.home .hero-copy { grid-column: 1 / 8; grid-row: 1; max-width: none; }
+.home .home-hero h1 { font-size: clamp(44px, 6.1vw, 88px); line-height: 1.18; }
+.home .hero-intro { max-width: 526px; margin: 32px 0; }
+.home .hero-search-wrap { max-width: 636px; }
+.home .hero-bubbles { grid-column: 8 / 13; grid-row: 1; height: 600px; }
+.home .bubble-1 { width: min(500px, 100%); height: auto; aspect-ratio: 1; left: auto; right: 0; top: 0; }
+.home .bubble-2 { width: 176px; height: 176px; left: auto; right: 0; top: 424px; }
+.home .bubble-3 { width: 112px; height: 112px; left: -30px; top: 464px; }
+.home .bubble-4 { width: 64px; height: 64px; left: -82px; top: 32px; }
+.home .bubble-5 { width: 40px; height: 40px; left: -130px; top: 112px; }
+.home .hero-feedback { left: calc((100% + var(--gutter)) * 7 / 12 + 38px); right: auto; bottom: 120px; rotate: 6deg; }
+
+/* Ruban terracotta incliné : rupture voulue du parcours */
+.home .search-inspiration { width: calc(100% + 240px); margin: -24px -120px 0; padding-block: 40px; background: #9c3f1e; rotate: -3deg; }
+
+/* Introduction du catalogue, colonnes 1 à 5 */
+.catalogue-intro-home { padding-block: 96px 48px; }
+.catalogue-intro-home h2 { max-width: 526px; margin: 0 0 16px; color: var(--title); font-family: var(--font-title); font-size: 38px; font-weight: 400; line-height: 1; text-transform: uppercase; }
+.catalogue-intro-home .accent-script { padding-left: 110px; font-size: 1.5em; }
+.catalogue-intro-home p { max-width: 526px; margin: 0; color: var(--muted); font-size: 16px; line-height: 24px; }
+
+/* Bento : Aides & budget sur 6 colonnes et 2 rangs, le reste plus petit */
+.home .rubric-entries { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(2, 216px); gap: var(--gutter); padding-block: 0 96px; }
+.home .rubric-entry { justify-content: flex-end; min-height: 0; padding: 32px; }
+.home .rubric-aides { grid-column: 1 / 7; grid-row: 1 / 3; }
+.home .rubric-accompagnement { grid-column: 7 / 13; grid-row: 1; }
+.home .rubric-vie { grid-column: 7 / 10; grid-row: 2; }
+.home .rubric-aides strong { font-size: clamp(48px, 6.6vw, 96px); }
+.home .rubric-accompagnement strong { font-size: 48px; }
+.home .rubric-vie strong { font-size: 40px; }
+.rubric-visual { grid-column: 10 / 13; grid-row: 2; width: 100%; height: 100%; border-radius: var(--radius-card); object-fit: cover; filter: grayscale(1) sepia(.85) saturate(1.6) hue-rotate(-12deg) brightness(.95); }
+
+@media (max-width: 1020px) {
+  .home { --margin: 48px; }
+  .home .hero-copy { grid-column: 1 / -1; }
+  .home .hero-bubbles { grid-column: 1 / -1; grid-row: 2; height: 300px; transform: none; }
+  .home .bubble-1 { width: 300px; left: auto; right: 0; }
+  .home .bubble-2 { width: 120px; height: 120px; top: 190px; right: 320px; }
+  .home .bubble-3, .home .bubble-4, .home .bubble-5 { display: none; }
+  .home .hero-feedback { position: static; grid-column: 1 / -1; rotate: 0deg; margin-top: 24px; }
+  .home .rubric-aides strong { font-size: 64px; }
+  .home .rubric-accompagnement strong, .home .rubric-vie strong { font-size: 36px; }
+}
+@media (max-width: 700px) {
+  .home { --margin: 20px; --gutter: 16px; }
+  .home .hero-content { padding-block: 24px 64px; }
+  .home .home-hero h1 { font-size: clamp(38px, 11vw, 56px); }
+  .home .hero-bubbles { display: none; }
+  .home .search-inspiration { rotate: -2deg; padding-block: 24px; }
+  .catalogue-intro-home { padding-block: 64px 32px; }
+  .home .rubric-entries { padding-block: 0 64px; }
+  .home .rubric-entries { grid-template-columns: 1fr 1fr; grid-template-rows: 216px 160px 160px; }
+  .home .rubric-aides { grid-column: 1 / -1; grid-row: 1; }
+  .home .rubric-accompagnement { grid-column: 1 / -1; grid-row: 2; }
+  .home .rubric-vie { grid-column: 1; grid-row: 3; padding: 20px; }
+  .rubric-visual { grid-column: 2; grid-row: 3; }
+  .home .rubric-aides strong { font-size: 52px; }
+  .home .rubric-accompagnement strong { font-size: 32px; }
+  .home .rubric-vie strong { font-size: 24px; }
+  .home .rubric-vie span { display: none; }
+}
