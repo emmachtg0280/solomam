@@ -949,3 +949,4 @@ body { background: var(--paper); color: var(--ink); font-family: var(--font-text
   .nav-row .main-nav { display: flex; justify-content: space-between; gap: 4px; overflow: visible; }
   .nav-row .main-nav a { min-height: 34px; padding-inline: 6px; font-size: 10px; letter-spacing: 0; }
 }
+.resource-group h3 { color: var(--title); font-family: var(--font-title); font-size: 24px; font-weight: 400; line-height: 32px; text-transform: uppercase; }
