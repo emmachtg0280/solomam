@@ -8,14 +8,24 @@ import { useTerritory } from "@/components/territory-provider";
 import { ServiceFavoriteButton } from "@/components/service-favorite-button";
 import { AidTitle } from "@/components/aid-title";
 
+const territoryNames: Record<string, string[]> = {
+  "09": ["ariège", "foix", "pamiers"], "11": ["aude", "carcassonne", "narbonne"], "12": ["aveyron", "rodez", "millau"], "30": ["gard", "nîmes", "alès"], "31": ["haute-garonne", "toulouse"], "32": ["gers", "auch"], "34": ["hérault", "montpellier", "béziers", "sète", "agde", "frontignan", "lunel", "puisserguier", "saint-andré-de-sangonis"], "46": ["lot", "cahors"], "48": ["lozère", "mende"], "65": ["hautes-pyrénées", "tarbes"], "66": ["pyrénées-orientales", "perpignan"], "81": ["tarn", "albi", "castres"], "82": ["tarn-et-garonne", "montauban"],
+};
+const isNational = (coverage: string) => /en ligne|france entière/.test(coverage);
+const isRegional = (coverage: string) => /occitanie/.test(coverage);
+
 function matchesTerritory(coverage: string, territory: string) {
   const normalized = coverage.toLocaleLowerCase("fr");
-  const names: Record<string, string[]> = {
-    "09": ["ariège"], "11": ["aude"], "12": ["aveyron"], "30": ["gard"], "31": ["haute-garonne", "toulouse"], "32": ["gers"], "34": ["hérault", "montpellier", "béziers", "frontignan", "lunel", "puisserguier"], "46": ["lot"], "48": ["lozère"], "65": ["hautes-pyrénées"], "66": ["pyrénées-orientales"], "81": ["tarn"], "82": ["tarn-et-garonne"],
-  };
-  if (territory === "occitanie") return /occitanie|en ligne|france entière/.test(normalized) || Object.values(names).flat().some((name) => normalized.includes(name));
-  if (territory === "all") return /en ligne|france entière|service en ligne/.test(normalized);
-  return /en ligne|france entière/.test(normalized) || (names[territory] ?? []).some((name) => normalized.includes(name));
+  if (territory === "occitanie") return isNational(normalized) || isRegional(normalized) || Object.values(territoryNames).flat().some((name) => normalized.includes(name));
+  if (territory === "all") return isNational(normalized);
+  // Une fiche régionale vaut pour chaque département d'Occitanie.
+  return isNational(normalized) || isRegional(normalized) || (territoryNames[territory] ?? []).some((name) => normalized.includes(name));
+}
+
+// Le plus proche d'abord : commune ou département, puis Occitanie, puis France entière.
+function proximity(coverage: string) {
+  const normalized = coverage.toLocaleLowerCase("fr");
+  return isNational(normalized) ? 2 : isRegional(normalized) ? 1 : 0;
 }
 
 const cosmos = (id: string) => `https://cdn.cosmos.so/${id}?format=jpeg&w=900`;
@@ -43,7 +53,7 @@ function serviceKindLabel(kind: string) {
   return kind === "private-platform" ? "Service privé" : kind === "association" ? "Association" : kind === "public-directory" ? "Répertoire public" : "Service public";
 }
 
-export function ServicesCatalogue({ initialQuery = "", rubric, commune, grouped = false }: { initialQuery?: string; rubric: ServiceRubric | ServiceRubric[]; commune?: string; grouped?: boolean }) {
+export function ServicesCatalogue({ initialQuery = "", rubric, commune, grouped = false, byCategory = false }: { initialQuery?: string; rubric: ServiceRubric | ServiceRubric[]; commune?: string; grouped?: boolean; byCategory?: boolean }) {
   const { territory: menuTerritory } = useTerritory();
   // Une commune trouvée (Hérault en V1) prime sur le menu de territoire.
   const territory = commune ? "34" : menuTerritory;
@@ -53,7 +63,7 @@ export function ServicesCatalogue({ initialQuery = "", rubric, commune, grouped 
     const matchesQuery = !normalized || normalized.split(/\s+/).some((word) => word.length > 2 && resourceText.includes(word));
     const rubrics = Array.isArray(rubric) ? rubric : [rubric];
     return rubrics.includes(service.rubric) && matchesTerritory(service.coverage, territory) && matchesQuery;
-  }).sort((a, b) => commune ? Number(normalize(b.coverage).includes(normalize(commune))) - Number(normalize(a.coverage).includes(normalize(commune))) : 0), [initialQuery, rubric, territory, commune]);
+  }).sort((a, b) => (commune ? Number(normalize(b.coverage).includes(normalize(commune))) - Number(normalize(a.coverage).includes(normalize(commune))) : 0) || proximity(a.coverage) - proximity(b.coverage)), [initialQuery, rubric, territory, commune]);
 
   const card = (service: (typeof services)[number]) => { const photo = cardPhotos[service.slug] ?? service.cardImage; return <article className={"resource-card" + (photo ? " resource-card-with-image" : " resource-card-no-image")} key={service.id}>
       {photo ? <span className="resource-card-image" style={{ backgroundImage: 'url("' + photo + '")' }} aria-hidden="true" /> : null}
@@ -69,6 +79,11 @@ export function ServicesCatalogue({ initialQuery = "", rubric, commune, grouped 
   const shown = commune ? services.filter((service) => service.slug !== "services-solidarites-herault") : services;
 
   if (!shown.length) return <div className="empty-state"><h2>Aucune ressource ne correspond à cette recherche</h2><p>Essaie un autre mot-clé ou change de rubrique.</p></div>;
+  if (byCategory) {
+    const order = ["Applis", "Bons plans", "Lieux utiles", "Sorties & vacances", "Santé & bien-être", "Dating & relations"];
+    const categories = [...new Set(shown.map((service) => service.category as string))].sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99));
+    return <>{categories.map((category) => <section key={category} className="resource-group"><h3>{category}</h3><div className="resource-grid">{shown.filter((service) => service.category === category).map(card)}</div></section>)}</>;
+  }
   if (!grouped) return <div className="resource-grid">{shown.map(card)}</div>;
 
   const groups: [ServiceRubric, string][] = [["droits-demarches", "Droits et démarches"], ["famille-enfants", "Enfants et parentalité"]];
