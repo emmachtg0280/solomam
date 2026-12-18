@@ -18,11 +18,7 @@ Le nom de marque reste **Solomam**. Le territoire se choisit dans l’en-tête. 
 
 ## Système visuel de référence
 
-Bumpy est maintenant la référence visuelle principale : bandeau d’information sombre, navigation blanche, logo typographique centré, grands titres en capitales, photos éditoriales pleine largeur, sélection de contenus en grille, sections claires séparées par des blocs anthracite et accents vert vif. La typographie monospace distinctive de Bumpy sert de référence pour les titres et l’interface. Solomam garde son propre nom, ses textes, ses contenus et le logo Occitanie fourni par la cliente.
-
-Le logo Occitanie apparaît uniquement dans le sélecteur de territoire, sous la forme du fichier exact transmis. Il n’est ni redessiné ni répété sur les fiches.
-
-Les références Motherly, The Mom Co, Mama Collective, Action, Yepoda et Grow Therapy restent des références secondaires de contenu et de parcours. Elles ne justifient pas l’ajout d’illustrations, de pictogrammes, de flèches ou de motifs inventés. Utiliser des photos éditoriales liées aux contenus, sans reprendre les photos ou le logo de Bumpy.
+Voir [design-system.md](design-system.md), aligné sur le fichier Figma (décembre 2026). Les anciennes références (Bumpy, accents vert vif, blocs anthracite) ne s’appliquent plus.
 
 ## Principes de contenu et d’interface
 

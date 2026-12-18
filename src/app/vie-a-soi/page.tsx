@@ -8,7 +8,7 @@ export default async function VieASoiPage({ searchParams }: { searchParams: Prom
   const initialQuery = Array.isArray(params.search) ? params.search[0] ?? "" : params.search ?? "";
   return <main className="rubric-page rubric-vie">
     <div className="container page">
-      <RubricHero tone="vie" title="Vie quotidienne" intro="Applis, bons plans, lieux et sorties pour te simplifier la vie." />
+      <RubricHero title="Vie quotidienne" intro="Applis, bons plans, lieux et sorties pour te simplifier la vie." />
       <ServicesCatalogue initialQuery={initialQuery} rubric="vie-quotidienne" byCategory />
       <p className="footer">Les réductions, tarifs et conditions peuvent évoluer. Vérifie toujours les informations auprès de la structure.</p>
     </div>

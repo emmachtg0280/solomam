@@ -36,7 +36,7 @@ export function Catalogue({ initialQuery = "" }: { initialQuery?: string }) {
   const clearFilters = () => { setQuery(""); setOrganization("Toutes"); };
 
   return <main className="rubric-page rubric-aides"><div className="container page catalogue-page">
-    <RubricHero tone="aides" title="Aides & budget" intro="Aides financières, logement, emploi et formation, avec leurs conditions et les liens des organismes." search={false} />
+    <RubricHero title="Aides & budget" intro="Aides financières, logement, emploi et formation, avec leurs conditions et les liens des organismes." search={false} />
     <div className="catalogue-toolbar" aria-label="Filtres du catalogue">
       <Input className="search-field" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Rechercher une aide, un besoin…" aria-label="Rechercher une aide" />
       <Select value={organization} onChange={(event) => setOrganization(event.target.value)} aria-label="Filtrer par organisme">

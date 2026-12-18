@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600&family=Lora:wght@600;700&family=Mrs+Saint+Delafield&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600&family=Lora:wght@600;700&family=Sacramento&display=swap');
 @import "tailwindcss";
 
 :root {
@@ -814,3 +814,139 @@ h1, h2, h3, .page-heading, .detail-title, .section-heading-row h2, .aid-card h2,
   .home .rubric-vie strong { font-size: 24px; }
   .home .rubric-vie span { display: none; }
 }
+
+/* ===== Design system Figma, 18 déc. 2026 =====
+   60-30-10 sur fond crème : brun (titres, textes, Aides & budget, Vie quotidienne),
+   bleu clair (suggestions, étiquettes, Accompagnement), bleu roi (ce qui fait agir).
+   Tout est arrondi : cartes et blocs 28, champs et boutons en pilule.
+   En-têtes de rubrique en aplat de couleur, sans photo. */
+:root {
+  --paper: #fbf6ee;
+  --ink: #5f3c2c;
+  --muted: #79513a;
+  --line: #eadfd3;
+  --brun-50: #f8f2ec; --brun-100: #f0e4d8; --brun-200: #e3cdb8; --brun-300: #cfae90;
+  --brun-600: #79513a; --brun-700: #5f3c2c; --brun-900: #211b18;
+  --bleu-50: #f3f6ff; --bleu-100: #e7eeff; --bleu-300: #c5d5ff; --bleu-roi: #165dff; --bleu-700: #0e45c4;
+  --title: var(--brun-700);
+  --title-on-photo: #fbf6ee;
+  --search-cta: var(--bleu-roi); --search-cta-hover: var(--bleu-700);
+  --radius-card: 28px; --radius-pill: 999px; --radius-square: 2px;
+  --rubric-solid: var(--brun-700); --rubric-ink: var(--paper); --rubric-soft: var(--brun-100); --rubric-mid: var(--brun-300);
+}
+.rubric-aides, .rubric-entry.rubric-aides { --rubric-solid: var(--brun-700); --rubric-ink: var(--paper); --rubric-soft: var(--brun-100); --rubric-mid: var(--brun-300); }
+.rubric-accompagnement, .rubric-entry.rubric-accompagnement { --rubric-solid: var(--bleu-100); --rubric-ink: var(--brun-700); --rubric-soft: var(--bleu-50); --rubric-mid: var(--bleu-300); }
+.rubric-vie, .rubric-entry.rubric-vie { --rubric-solid: var(--brun-100); --rubric-ink: var(--brun-700); --rubric-soft: var(--brun-50); --rubric-mid: var(--brun-200); }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-text); }
+.accent-script { font-family: "Sacramento", cursive; font-weight: 400; color: var(--brun-600); text-transform: none; }
+
+/* En-tête : onglet actif dans la couleur de la rubrique, territoire en pilule bleu clair */
+.nav-row { border: 0; border-radius: var(--radius-card); background: #fff; box-shadow: none; }
+.main-nav a, .main-nav a:hover, .saved-link { color: var(--brun-700); }
+.main-nav a { border-radius: var(--radius-pill); }
+.main-nav a[aria-current="page"] { color: var(--brun-700); background: var(--bleu-100); }
+.main-nav a[href="/aides"][aria-current="page"] { color: var(--paper); background: var(--brun-700); }
+.main-nav a[href="/vie-a-soi"][aria-current="page"] { background: var(--brun-100); }
+.territory-control select, .territory-control .territory-select-occitanie { border: 0; border-radius: var(--radius-pill); background-color: var(--bleu-100); color: var(--bleu-700); background-image: linear-gradient(45deg, transparent 50%, var(--bleu-700) 50%), linear-gradient(135deg, var(--bleu-700) 50%, transparent 50%); }
+
+/* Boutons, champs, étiquettes : pilules. Bleu roi pour agir. */
+.button, .aid-search, .aid-search button, .field, .badge, .badge-light, .badge-verified, .quick-needs a, .aid-preview-heading .button, .resource-favorite-control .button { border-radius: var(--radius-pill); }
+.button-primary, .button-dark { color: #fff; background: var(--bleu-roi); border-color: var(--bleu-roi); }
+.button-primary:hover, .button-dark:hover { background: var(--bleu-700); border-color: var(--bleu-700); }
+.button-secondary { color: var(--brun-700); background: transparent; border: 1.5px solid var(--brun-700); }
+.button-secondary:hover { background: var(--brun-100); }
+.aid-search { border: 1px solid var(--line); box-shadow: none; }
+.aid-search:focus-within { outline-color: var(--bleu-roi); }
+.aid-search input::placeholder { color: var(--brun-600); }
+.aid-search button { background: var(--bleu-roi); border-color: var(--bleu-roi); }
+.aid-search button:hover { background: var(--bleu-700); border-color: var(--bleu-700); }
+.badge, .badge-light, .badge-verified { background: var(--rubric-solid); color: var(--rubric-ink); }
+.resource-kind { padding: 3px 10px; border-radius: var(--radius-pill); background: var(--bleu-100); color: var(--bleu-700); }
+.title-tag { background: var(--brun-100); color: var(--brun-700); }
+.title-tag-prefix { background: var(--bleu-100); color: var(--bleu-700); }
+.reset-link, .footer a, .detail-section a:not(.button) { color: var(--bleu-roi); }
+:focus-visible { outline-color: var(--bleu-roi); }
+
+/* Titres : Anton, brun 700 */
+.home-hero h1, .rubric-entry strong, .aid-preview-heading h2, .page-heading, .detail-title, .section-heading-row h2, .nearby-title, .catalogue-intro-home h2 { color: var(--title); }
+
+/* Pages rubriques : bloc d'en-tête en aplat, couleur de la rubrique */
+.rubric-page::before { display: none; }
+.rubric-hero { min-height: 0; padding: 72px 64px; border-radius: var(--radius-card); background: var(--rubric-solid); color: var(--rubric-ink); }
+.rubric-hero::before { display: none; }
+.rubric-hero .page-heading, .rubric-hero p { color: var(--rubric-ink); }
+.rubric-hero .page-heading { font-size: clamp(44px, 5vw, 64px); line-height: 1.1; }
+.rubric-hero p { max-width: 560px; }
+.aid-card, .featured-aid { border: 0; background: var(--rubric-soft); }
+.aid-card h2 { color: var(--brun-700); }
+.aid-card p { color: var(--brun-600); }
+.resource-card { border: 0; background: #fff; }
+.resource-card h2, .resource-card h3 { color: var(--brun-700); }
+.resource-card p { color: var(--brun-600); }
+.nearby-list li { border: 0; border-radius: var(--radius-card); background: #fff; }
+.nearby-choices button { border-radius: var(--radius-pill); background: var(--bleu-100); border: 0; color: var(--bleu-700); }
+
+/* Accueil : affiche photo à gauche, bloc recherche à droite */
+.home .home-hero { min-height: 0; margin-top: 0; padding: 32px 0 0; overflow: visible; background: none; color: var(--ink); }
+.home .hero-gradient, .home .search-inspiration { display: none; }
+.affiche-hero { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 16px; align-items: center; }
+.affiche { position: relative; grid-column: 1 / 7; aspect-ratio: 600 / 520; overflow: hidden; border-radius: var(--radius-card); }
+.affiche img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.affiche::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgb(33 27 24 / 45%) 100%); }
+.home .affiche h1 { position: absolute; z-index: 1; left: 32px; bottom: 32px; margin: 0; color: var(--title-on-photo); font-family: var(--font-title); font-size: clamp(40px, 4.4vw, 64px); font-weight: 400; line-height: 1.12; text-transform: uppercase; }
+.affiche-search { grid-column: 8 / 13; }
+.affiche-search h2 { margin: 0; color: var(--title); font-family: var(--font-title); font-size: clamp(40px, 3.9vw, 56px); font-weight: 400; line-height: 1.14; text-transform: uppercase; }
+.affiche-intro { margin: 16px 0; color: var(--brun-700); font-size: 16px; line-height: 24px; }
+.affiche-search .search-route-hint { color: var(--brun-600); }
+.affiche-label { margin: 16px 0 8px; color: var(--brun-600); font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+.suggestions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; }
+.suggestions a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: var(--radius-pill); background: var(--bleu-100); color: var(--bleu-roi); font-size: 14px; text-decoration: none; }
+.suggestions a:hover { background: var(--bleu-300); }
+.home .hero-feedback { position: static; grid-column: 1 / 7; grid-row: 2; rotate: 0deg; }
+.home .feedback-trigger { box-shadow: none; }
+.feedback-trigger-text strong { color: var(--brun-700); font-weight: 400; }
+.feedback-trigger-text span { color: var(--bleu-roi); }
+
+/* Catalogue et bento des rubriques */
+.catalogue-intro-home { padding-block: 72px 40px; }
+.catalogue-intro-home h2 { font-size: 32px; }
+.catalogue-intro-home .accent-script { display: block; margin: -6px 0 0 92px; padding-left: 0; font-size: 38px; line-height: 1; rotate: -8deg; width: fit-content; }
+.catalogue-intro-home p { color: var(--brun-600); }
+.home .rubric-entries { padding-block: 0 96px; }
+.home .rubric-entry { background: var(--rubric-solid); color: var(--rubric-ink); }
+.home .rubric-entry strong, .home .rubric-entry span { color: var(--rubric-ink); }
+.home .rubric-aides strong { font-size: 56px; }
+.home .rubric-accompagnement strong, .home .rubric-vie strong { font-size: 32px; }
+.rubric-visual { filter: none; }
+
+@media (max-width: 1020px) {
+  .affiche, .affiche-search, .home .hero-feedback { grid-column: 1 / -1; grid-row: auto; }
+  .home .rubric-aides strong { font-size: 48px; }
+}
+@media (max-width: 700px) {
+  .rubric-hero { padding: 40px 24px; }
+  .home .affiche h1 { left: 20px; bottom: 20px; font-size: clamp(32px, 9vw, 44px); }
+  .affiche-search h2 { font-size: 36px; }
+  .home .rubric-aides strong { font-size: 40px; }
+  .home .rubric-accompagnement strong { font-size: 28px; }
+  .home .rubric-vie strong { font-size: 22px; }
+}
+
+/* Même largeur partout que la grille Figma : 1296 px, marges 72 */
+.container { width: min(1296px, calc(100% - 144px)); }
+@media (max-width: 1020px) { .container { width: calc(100% - 96px); } }
+@media (max-width: 700px) { .container { width: calc(100% - 40px); } }
+@media (max-width: 700px) {
+  .wordmark { font-size: 26px; }
+  .territory-control select { width: 108px; min-width: 0; padding-inline: 10px 22px; font-size: 10px; }
+  .main-nav { grid-template-columns: repeat(3, auto); justify-content: space-between; }
+  .main-nav a { padding-inline: 8px; font-size: 10px; letter-spacing: .04em; }
+}
+@media (max-width: 700px) {
+  .main-nav a, .main-nav a:hover, .main-nav a[aria-current="page"] { padding-inline: 8px; font-size: 10px; letter-spacing: .03em; }
+}
+@media (max-width: 700px) {
+  .nav-row .main-nav { display: flex; justify-content: space-between; gap: 4px; overflow: visible; }
+  .nav-row .main-nav a { min-height: 34px; padding-inline: 6px; font-size: 10px; letter-spacing: 0; }
+}
+.resource-group h3 { color: var(--title); font-family: var(--font-title); font-size: 24px; font-weight: 400; line-height: 32px; text-transform: uppercase; }

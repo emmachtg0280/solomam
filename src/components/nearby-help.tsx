@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { rubricImages } from "@/components/rubric-hero";
 import { ServicesCatalogue } from "@/components/services-catalogue";
 
 type Contact = { type: string; name: string; address: string | null; phone: string | null; url: string; updatedOn: string | null };
@@ -34,7 +33,7 @@ export function NearbyHelp({ initialQuery = "" }: { initialQuery?: string }) {
   const commune = result?.contacts ? result.commune : undefined;
 
   return <>
-    <section className="rubric-hero" style={{ backgroundImage: `url("${rubricImages.accompagnement}")` }}>
+    <section className="rubric-hero">
       <div className="rubric-hero-copy">
         <h1 className="page-heading">Qui peut m’aider près de chez moi&nbsp;?</h1>
         <p>Ton CCAS ou ta mairie peut t’orienter. Pour l’instant, dans l’Hérault.</p>
