@@ -950,3 +950,13 @@ body { background: var(--paper); color: var(--ink); font-family: var(--font-text
   .nav-row .main-nav a { min-height: 34px; padding-inline: 6px; font-size: 10px; letter-spacing: 0; }
 }
 .resource-group h3 { color: var(--title); font-family: var(--font-title); font-size: 24px; font-weight: 400; line-height: 32px; text-transform: uppercase; }
+
+/* Onglets : même taille au survol ; le fond de la rubrique apparaît en fondu, et reste fixé sur la page active */
+.nav-row .main-nav a, .nav-row .main-nav a:hover, .nav-row .main-nav a[aria-current="page"] { font-size: 12px; font-weight: 500; letter-spacing: .08em; }
+.nav-row .main-nav a { --tab-bg: var(--bleu-100); --tab-ink: var(--brun-700); color: var(--brun-700); background-color: transparent; transition: background-color 350ms ease, color 350ms ease; }
+.nav-row .main-nav a[href="/aides"] { --tab-bg: var(--brun-700); --tab-ink: var(--paper); }
+.nav-row .main-nav a[href="/vie-a-soi"] { --tab-bg: var(--brun-100); }
+.nav-row .main-nav a:hover, .nav-row .main-nav a:focus-visible, .nav-row .main-nav a[aria-current="page"] { color: var(--tab-ink); background-color: var(--tab-bg); }
+@media (max-width: 700px) {
+  .nav-row .main-nav a, .nav-row .main-nav a:hover, .nav-row .main-nav a[aria-current="page"] { font-size: 10px; letter-spacing: 0; }
+}
