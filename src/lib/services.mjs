@@ -1,4 +1,4 @@
-export const SERVICE_CATEGORIES = ["Famille & accompagnement", "Santé & bien-être", "Dating & relations", "Bons plans", "Loisirs & vacances"];
+export const SERVICE_CATEGORIES = ["Famille & accompagnement", "Santé & bien-être", "Dating & relations", "Bons plans", "Applis", "Lieux utiles", "Sorties & vacances"];
 
 export function canPublishService(service) {
   return Boolean(service

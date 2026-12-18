@@ -53,7 +53,7 @@ function serviceKindLabel(kind: string) {
   return kind === "private-platform" ? "Service privé" : kind === "association" ? "Association" : kind === "public-directory" ? "Répertoire public" : "Service public";
 }
 
-export function ServicesCatalogue({ initialQuery = "", rubric, commune, grouped = false }: { initialQuery?: string; rubric: ServiceRubric | ServiceRubric[]; commune?: string; grouped?: boolean }) {
+export function ServicesCatalogue({ initialQuery = "", rubric, commune, grouped = false, byCategory = false }: { initialQuery?: string; rubric: ServiceRubric | ServiceRubric[]; commune?: string; grouped?: boolean; byCategory?: boolean }) {
   const { territory: menuTerritory } = useTerritory();
   // Une commune trouvée (Hérault en V1) prime sur le menu de territoire.
   const territory = commune ? "34" : menuTerritory;
@@ -79,6 +79,11 @@ export function ServicesCatalogue({ initialQuery = "", rubric, commune, grouped 
   const shown = commune ? services.filter((service) => service.slug !== "services-solidarites-herault") : services;
 
   if (!shown.length) return <div className="empty-state"><h2>Aucune ressource ne correspond à cette recherche</h2><p>Essaie un autre mot-clé ou change de rubrique.</p></div>;
+  if (byCategory) {
+    const order = ["Applis", "Bons plans", "Lieux utiles", "Sorties & vacances", "Santé & bien-être", "Dating & relations"];
+    const categories = [...new Set(shown.map((service) => service.category as string))].sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99));
+    return <>{categories.map((category) => <section key={category} className="resource-group"><h3>{category}</h3><div className="resource-grid">{shown.filter((service) => service.category === category).map(card)}</div></section>)}</>;
+  }
   if (!grouped) return <div className="resource-grid">{shown.map(card)}</div>;
 
   const groups: [ServiceRubric, string][] = [["droits-demarches", "Droits et démarches"], ["famille-enfants", "Enfants et parentalité"]];

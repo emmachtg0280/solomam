@@ -414,7 +414,7 @@ test("published services are sourced and kept separate from administrative aids"
   assert.equal(new Set(services.map((service) => service.id)).size, services.length);
   const publishedServices = services.filter(canPublishService);
   assert.ok(publishedServices.length >= 20);
-  assert.ok(services.every((service) => ["Famille & accompagnement", "Santé & bien-être", "Dating & relations", "Bons plans", "Loisirs & vacances"].includes(service.category)));
+  assert.ok(services.every((service) => ["Famille & accompagnement", "Santé & bien-être", "Dating & relations", "Bons plans", "Applis", "Lieux utiles", "Sorties & vacances"].includes(service.category)));
   assert.ok(publishedServices.filter((service) => service.rubric === "vie-quotidienne").length >= 15, "Vie quotidienne must offer a real choice");
   for (const service of publishedServices) assert.ok(!catalogue.some((aid) => aid.id === service.id), `${service.id} must not enter aid catalogue`);
   const dating = services.find((service) => service.category === "Dating & relations");

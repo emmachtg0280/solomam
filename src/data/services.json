@@ -438,7 +438,7 @@
     "id": "pass-metropole-montpellier",
     "slug": "pass-metropole-montpellier",
     "name": "Carte Pass Métropole",
-    "category": "Loisirs & vacances",
+    "category": "Sorties & vacances",
     "kind": "public-service",
     "organization": "Montpellier Méditerranée Métropole",
     "description": "Carte gratuite qui donne des réductions sur les piscines, les musées, les sorties et l'abonnement aux médiathèques. Médiathèques gratuites si tu touches un minimum social ou si tu es demandeuse d'emploi.",
@@ -505,100 +505,6 @@
     "rubric": "vie-quotidienne"
   },
   {
-    "id": "paniers-solidaires-ccas-montpellier",
-    "slug": "paniers-solidaires-ccas-montpellier",
-    "name": "Paniers solidaires et épiceries sociales — CCAS de Montpellier",
-    "category": "Bons plans",
-    "kind": "public-service",
-    "organization": "CCAS de Montpellier",
-    "description": "Paniers de fruits et légumes à 1 ou 2 € et accès aux épiceries sociales, sur orientation d'un travailleur social.",
-    "audience": "Montpelliérains en situation de précarité accompagnés par un travailleur social.",
-    "coverage": "Montpellier (Hérault).",
-    "accessConditions": "Épiceries sociales : avoir des ressources et être orienté par un travailleur social (Département, CCAS ou association). Paniers : habiter Montpellier et être accompagné par un travailleur social du CCAS. Accueil sans rendez-vous au CCAS, 125 place Thermidor, du lundi au vendredi de 8 h 30 à 12 h 30.",
-    "pricing": "Paniers à 1 ou 2 €. Épiceries sociales : prix réduits.",
-    "accessLabel": "Voir les aides alimentaires de la Ville",
-    "contactPhone": "04 99 52 77 00",
-    "officialUrl": "https://montpellier.fr/en/vie-quotidienne/vivre-ici/j-ai-besoin-d-accompagnement/i-need-help-to-eat",
-    "sources": [
-      {
-        "id": "montpellier-aide-alimentaire",
-        "url": "https://montpellier.fr/en/vie-quotidienne/vivre-ici/j-ai-besoin-d-accompagnement/i-need-help-to-eat",
-        "label": "Ville de Montpellier — J'ai besoin d'aide pour me nourrir",
-        "consultedAt": "2026-12-18"
-      }
-    ],
-    "verifiedAt": "2026-12-18",
-    "publicationStatus": "published",
-    "remainingChecks": [
-      "La page donne deux adresses pour l'Espace Ambroise Croizat (paniers) : appeler le 04 99 52 85 31 avant de s'y rendre."
-    ],
-    "rubric": "vie-quotidienne"
-  },
-  {
-    "id": "solidario-lio-occitanie",
-    "slug": "solidario-lio-occitanie",
-    "name": "SolidariO' — trains liO à prix solidaire",
-    "category": "Bons plans",
-    "kind": "public-service",
-    "organization": "Région Occitanie et SNCF Voyageurs",
-    "description": "20 trajets gratuits puis 75 % de réduction sur les trains liO pendant 6 mois.",
-    "audience": "Demandeuses d'emploi, bénéficiaires du RSA, de l'AAH ou de l'ASPA, demandeurs d'asile et bénéficiaires de la protection internationale, avec leurs enfants mineurs à charge.",
-    "coverage": "Occitanie — trains liO dans les 13 départements.",
-    "accessConditions": "Ressources inférieures à 80 % du SMIC net. Pièces : pièce d'identité, photo, justificatif de domicile de moins de 3 mois, et selon la situation une attestation France Travail ou un relevé de prestation récent. Dans l'Hérault, le Gard, l'Aude, la Lozère et les Pyrénées-Orientales, les droits arrivent sur une carte Kartatoo envoyée par courrier.",
-    "pricing": "20 trajets gratuits sur 6 mois, puis 75 % de réduction (1 € minimum par trajet).",
-    "accessLabel": "Faire la demande SolidariO'",
-    "officialUrl": "https://www.ter.sncf.com/occitanie/tarifs-cartes/carte-solidaire",
-    "sources": [
-      {
-        "id": "lio-solidario",
-        "url": "https://www.ter.sncf.com/occitanie/tarifs-cartes/carte-solidaire",
-        "label": "liO Train SNCF Occitanie — SolidariO'",
-        "consultedAt": "2026-12-18"
-      }
-    ],
-    "verifiedAt": "2026-12-18",
-    "publicationStatus": "published",
-    "remainingChecks": [
-      "Les pièces demandées varient selon la catégorie : vérifier la liste du formulaire au moment de la demande."
-    ],
-    "rubric": "vie-quotidienne"
-  },
-  {
-    "id": "gratuite-transports-haute-garonne",
-    "slug": "gratuite-transports-haute-garonne",
-    "name": "Gratuité des transports — Haute-Garonne",
-    "category": "Bons plans",
-    "kind": "public-service",
-    "organization": "Conseil départemental de la Haute-Garonne",
-    "description": "Transports gratuits sur Tisséo et liO pendant 6 mois, renouvelables, pour certaines personnes au RSA ou en recherche d'emploi.",
-    "audience": "À Toulouse et dans son agglomération : bénéficiaires du RSA socle. Ailleurs en Haute-Garonne : bénéficiaires du RSA socle et demandeurs d'emploi inscrits (catégories 1 à 3), sous conditions.",
-    "coverage": "Haute-Garonne — Toulouse (Tisséo) et réseau régional liO.",
-    "accessConditions": "Formulaire à télécharger, avec photo d'identité récente. Droits valables 6 mois, renouvellement au guichet de la gare routière de Toulouse dans les 8 jours avant l'échéance. Contact : 05 34 25 56 70.",
-    "pricing": "Gratuit.",
-    "accessLabel": "Voir la page du Département",
-    "officialUrl": "https://www.haute-garonne.fr/print/pdf/node/949",
-    "sources": [
-      {
-        "id": "haute-garonne-gratuite-transports",
-        "url": "https://www.haute-garonne.fr/print/pdf/node/949",
-        "label": "Département de la Haute-Garonne — Gratuité des transports",
-        "consultedAt": "2026-12-18"
-      },
-      {
-        "id": "haute-garonne-reglement-2025",
-        "url": "https://www.haute-garonne.fr/system/files/2025-02/Re%CC%80glement%20Gratuite%CC%81s%20Sociales%202025_v4.pdf",
-        "label": "Département de la Haute-Garonne — Règlement des gratuités sociales 2025",
-        "consultedAt": "2026-12-18"
-      }
-    ],
-    "verifiedAt": "2026-12-18",
-    "publicationStatus": "published",
-    "remainingChecks": [
-      "La page date de 2020 et renvoie au règlement 2025 : vérifier les publics éligibles dans ce règlement."
-    ],
-    "rubric": "vie-quotidienne"
-  },
-  {
     "id": "mutuelle-communale-perpignan",
     "slug": "mutuelle-communale-perpignan",
     "name": "Mutuelle communale de Perpignan",
@@ -655,40 +561,10 @@
     "rubric": "vie-quotidienne"
   },
   {
-    "id": "aide-vacances-familles-caf-herault",
-    "slug": "aide-vacances-familles-caf-herault",
-    "name": "Aide aux vacances familles (AVF) — Caf de l'Hérault",
-    "category": "Loisirs & vacances",
-    "kind": "public-service",
-    "organization": "Caf de l'Hérault",
-    "description": "Jusqu'à 800 € pour un séjour de 3 à 8 jours dans un village vacances ou un camping labellisé VACAF.",
-    "audience": "Allocataires de la Caf de l'Hérault avec un quotient familial de 1 000 € ou moins.",
-    "coverage": "Hérault — séjours partout en France dans un centre labellisé VACAF.",
-    "accessConditions": "Quotient familial de 1 000 € ou moins, percevoir une prestation Caf, ne pas avoir utilisé l'aide l'année précédente. Notification par mail et dans l'appli Caf-Mon compte à partir de mi-février. Séjour pendant les vacances scolaires de la zone C, réservé par le centre sur vacaf.org.",
-    "pricing": "Aide plafonnée à 800 €, selon le quotient familial. Une aide au transport peut s'ajouter sous conditions.",
-    "accessLabel": "Voir l'aide sur caf.fr",
-    "officialUrl": "https://caf.fr/allocataires/caf-de-l-herault/offre-de-service/vie-personnelle/vacances-et-loisirs/l-aide-aux-vacances-familles-avf",
-    "sources": [
-      {
-        "id": "caf34-avf",
-        "url": "https://caf.fr/allocataires/caf-de-l-herault/offre-de-service/vie-personnelle/vacances-et-loisirs/l-aide-aux-vacances-familles-avf",
-        "label": "Caf de l'Hérault — Aide aux vacances familles",
-        "consultedAt": "2026-12-18"
-      }
-    ],
-    "verifiedAt": "2026-12-18",
-    "publicationStatus": "published",
-    "remainingChecks": [
-      "Conditions publiées pour 2026 : vérifier la mise à jour 2027 en début d'année.",
-      "Aides dans la limite des fonds disponibles."
-    ],
-    "rubric": "vie-quotidienne"
-  },
-  {
     "id": "ressourcerie-coeur-herault",
     "slug": "ressourcerie-coeur-herault",
     "name": "Ressourcerie du Cœur d'Hérault",
-    "category": "Bons plans",
+    "category": "Lieux utiles",
     "kind": "association",
     "organization": "GAMMES",
     "description": "Meubles, électroménager, vêtements, vaisselle, déco, livres et puériculture de seconde main à petits prix.",
@@ -718,7 +594,7 @@
     "id": "too-good-to-go",
     "slug": "too-good-to-go",
     "name": "Too Good To Go — paniers anti-gaspi",
-    "category": "Bons plans",
+    "category": "Applis",
     "kind": "private-platform",
     "organization": "Too Good To Go",
     "description": "Appli pour récupérer à prix réduit les invendus du jour des boulangeries, supermarchés et restos près de chez toi.",
@@ -772,6 +648,186 @@
     "remainingChecks": [
       "Adresse, horaires et gratuité à confirmer sur la page du CHU."
     ],
-    "rubric": "vie-quotidienne"
+    "rubric": "droits-demarches"
+  },
+  {
+    "id": "phenix-anti-gaspi",
+    "slug": "phenix-anti-gaspi",
+    "name": "Phenix — paniers anti-gaspi",
+    "category": "Applis",
+    "kind": "private-platform",
+    "organization": "Phenix",
+    "description": "Appli pour acheter à prix cassé les invendus des commerces du coin : boulangeries, primeurs, supermarchés.",
+    "audience": "Tout public.",
+    "coverage": "Service en ligne, France entière selon les commerces partenaires.",
+    "accessConditions": "Appli gratuite. Acheter le panier dans l'appli, le retirer chez le commerçant sur le créneau indiqué en montrant le reçu.",
+    "pricing": "Appli gratuite. Prix fixé par chaque commerce.",
+    "accessLabel": "Voir comment ça marche",
+    "officialUrl": "https://intercom.help/phenix/fr/articles/2622428-comment-recuperer-mon-panier-anti-gaspi-phenix-chez-le-commercant",
+    "sources": [
+      {
+        "id": "phenix-retrait-panier",
+        "url": "https://intercom.help/phenix/fr/articles/2622428-comment-recuperer-mon-panier-anti-gaspi-phenix-chez-le-commercant",
+        "label": "Phenix — Récupérer son panier chez le commerçant",
+        "consultedAt": "2026-12-18"
+      }
+    ],
+    "verifiedAt": "2026-12-18",
+    "publicationStatus": "published",
+    "remainingChecks": [
+      "Le contenu du panier n'est pas connu à l'avance."
+    ],
+    "rubric": "vie-quotidienne",
+    "allowFavorite": true
+  },
+  {
+    "id": "geev-dons",
+    "slug": "geev-dons",
+    "name": "Geev — objets donnés près de chez toi",
+    "category": "Applis",
+    "kind": "private-platform",
+    "organization": "Geev",
+    "description": "Appli de dons entre particuliers : meubles, vêtements, électroménager, livres, nourriture. Tu récupères gratuitement ou tu donnes ce qui t'encombre.",
+    "audience": "Tout public.",
+    "coverage": "Service en ligne, France entière.",
+    "accessConditions": "Appli gratuite. Une photo suffit pour publier un don.",
+    "pricing": "Gratuit. Abonnement Geev+ facultatif (9,99 € par mois ou 39,99 € par an) pour voir certaines annonces en avant-première et sans pub.",
+    "accessLabel": "Voir l'appli",
+    "officialUrl": "https://apps.apple.com/FR/app/id1165633060",
+    "sources": [
+      {
+        "id": "geev-app-store",
+        "url": "https://apps.apple.com/FR/app/id1165633060",
+        "label": "App Store — Geev le réflexe anti-gaspi",
+        "consultedAt": "2026-12-18"
+      }
+    ],
+    "verifiedAt": "2026-12-18",
+    "publicationStatus": "published",
+    "remainingChecks": [
+      "Tarifs Geev+ relevés sur l'App Store, susceptibles de changer."
+    ],
+    "rubric": "vie-quotidienne",
+    "allowFavorite": true
+  },
+  {
+    "id": "label-emmaus",
+    "slug": "label-emmaus",
+    "name": "Label Emmaüs — boutique en ligne solidaire",
+    "category": "Bons plans",
+    "kind": "private-platform",
+    "organization": "Label Emmaüs (coopérative)",
+    "description": "Seconde main en ligne vendue par des structures de l'économie solidaire : livres, vêtements, objets. Chaque achat soutient l'emploi de personnes en insertion.",
+    "audience": "Tout public.",
+    "coverage": "Service en ligne, France entière.",
+    "accessConditions": "Commande en ligne.",
+    "pricing": "Prix de seconde main, variables selon l'article.",
+    "accessLabel": "Visiter la boutique",
+    "officialUrl": "https://www.label-emmaus.co/",
+    "sources": [
+      {
+        "id": "carenews-label-emmaus",
+        "url": "https://www.carenews.com/carenews-info/news/label-emmaus-la-marketplace-solidaire-qui-defie-amazon",
+        "label": "Carenews — Label Emmaüs, la marketplace solidaire",
+        "consultedAt": "2026-12-18"
+      }
+    ],
+    "verifiedAt": "2026-12-18",
+    "publicationStatus": "published",
+    "remainingChecks": [
+      "Frais et modes de livraison non vérifiés."
+    ],
+    "rubric": "vie-quotidienne",
+    "allowFavorite": true
+  },
+  {
+    "id": "repair-cafe",
+    "slug": "repair-cafe",
+    "name": "Repair Café — réparer au lieu de racheter",
+    "category": "Lieux utiles",
+    "kind": "association",
+    "organization": "Repair Café",
+    "description": "Ateliers où des bénévoles t'aident à réparer ton grille-pain, ton vélo ou tes vêtements. Il y en a partout en France, souvent une fois par mois.",
+    "audience": "Tout public.",
+    "coverage": "France entière, dans de nombreuses communes.",
+    "accessConditions": "Venir avec l'objet cassé à la date de l'atelier. Les dates et lieux sont sur repaircafe.org.",
+    "pricing": "Gratuit, don libre.",
+    "accessLabel": "Trouver un Repair Café",
+    "officialUrl": "https://repaircafe.org/fr/",
+    "sources": [
+      {
+        "id": "inc-repair-cafe",
+        "url": "https://www.inc-conso.fr/content/repair-cafe-donnez-une-seconde-vie-vos-objets",
+        "label": "INC — Repair Café : donnez une seconde vie à vos objets",
+        "consultedAt": "2026-12-18"
+      }
+    ],
+    "verifiedAt": "2026-12-18",
+    "publicationStatus": "published",
+    "remainingChecks": [
+      "Fréquence et horaires propres à chaque atelier."
+    ],
+    "rubric": "vie-quotidienne",
+    "allowFavorite": true
+  },
+  {
+    "id": "monuments-nationaux-gratuits",
+    "slug": "monuments-nationaux-gratuits",
+    "name": "Monuments nationaux gratuits",
+    "category": "Sorties & vacances",
+    "kind": "public-service",
+    "organization": "Centre des monuments nationaux",
+    "description": "Entrée gratuite le 1er dimanche du mois de novembre à mars et pendant les Journées européennes du patrimoine. Toute l'année si tu es au RSA, à l'AAH ou demandeuse d'emploi.",
+    "audience": "Tout public le 1er dimanche (novembre à mars). Toute l'année : moins de 18 ans, 18-25 ans résidents de l'UE, demandeurs d'emploi, bénéficiaires des minima sociaux (RSA, AAH, ASS, ASPA…).",
+    "coverage": "France entière — monuments du Centre des monuments nationaux.",
+    "accessConditions": "Présenter une pièce d'identité. Demandeuses d'emploi : justificatif France Travail de moins de 6 mois. Minima sociaux : attestation de moins de 6 mois.",
+    "pricing": "Gratuit.",
+    "accessLabel": "Voir les conditions de gratuité",
+    "officialUrl": "https://monuments-nationaux.fr/mediatheque/conditions-de-gratuites",
+    "sources": [
+      {
+        "id": "cmn-gratuites",
+        "url": "https://monuments-nationaux.fr/mediatheque/conditions-de-gratuites",
+        "label": "Centre des monuments nationaux — Conditions de gratuité",
+        "consultedAt": "2026-12-18"
+      }
+    ],
+    "verifiedAt": "2026-12-18",
+    "publicationStatus": "published",
+    "remainingChecks": [
+      "Chaque musée hors réseau CMN a ses propres règles."
+    ],
+    "rubric": "vie-quotidienne",
+    "allowFavorite": true
+  },
+  {
+    "id": "lio-weekend-1-euro",
+    "slug": "lio-weekend-1-euro",
+    "name": "Train liO à 1 € le premier week-end du mois",
+    "category": "Sorties & vacances",
+    "kind": "public-service",
+    "organization": "Région Occitanie et SNCF Voyageurs",
+    "description": "Le premier samedi et dimanche de chaque mois, le trajet en train liO coûte 1 € partout en Occitanie. Pratique pour une journée à la mer ou à la montagne.",
+    "audience": "Tout public.",
+    "coverage": "Occitanie — trains liO.",
+    "accessConditions": "Premier samedi et dimanche de chaque mois, sauf juillet et août.",
+    "pricing": "1 € le trajet.",
+    "accessLabel": "Voir les bons plans liO",
+    "officialUrl": "https://www.ter.sncf.com/occitanie/tarifs-cartes/bons-plans",
+    "sources": [
+      {
+        "id": "lio-bons-plans",
+        "url": "https://www.ter.sncf.com/occitanie/tarifs-cartes/bons-plans",
+        "label": "liO Train SNCF Occitanie — Bons plans",
+        "consultedAt": "2026-12-18"
+      }
+    ],
+    "verifiedAt": "2026-12-18",
+    "publicationStatus": "published",
+    "remainingChecks": [
+      "Nombre de places et modalités de réservation à vérifier sur la page de l'offre."
+    ],
+    "rubric": "vie-quotidienne",
+    "allowFavorite": true
   }
 ]
