@@ -404,5 +404,374 @@
       "Cette plateforme réserve son public aux parents solos et ne correspond pas à l'offre de rencontres généraliste entre adultes prévue pour Dating & relations; ne pas publier cette fiche tant qu'une offre conforme n'est pas vérifiée."
     ],
     "rubric": "vie-quotidienne"
+  },
+  {
+    "id": "tam-pass-gratuite-montpellier",
+    "slug": "tam-pass-gratuite-montpellier",
+    "name": "Transports gratuits TaM — Pass Gratuité",
+    "category": "Bons plans",
+    "kind": "public-service",
+    "organization": "Montpellier Méditerranée Métropole",
+    "description": "Tram et bus gratuits sur tout le réseau TaM pour les habitantes de la Métropole, avec le Pass Gratuité.",
+    "audience": "Habitantes et habitants des 31 communes de Montpellier Méditerranée Métropole. Les non-résidents paient un titre.",
+    "coverage": "Montpellier et les 31 communes de la Métropole (Hérault).",
+    "accessConditions": "Résider dans la Métropole. Pièces : pièce d'identité, photo d'identité (possible en Espace Mobilité TaM), justificatif de domicile. Autorisation parentale pour les 3-17 ans.",
+    "pricing": "Gratuit.",
+    "accessLabel": "Demander le Pass Gratuité",
+    "officialUrl": "https://www.montpellier.fr/en/daily-life/living-here/get-around/get-around-in-common-transportation/get-around-for-free",
+    "sources": [
+      {
+        "id": "montpellier-gratuite-tam",
+        "url": "https://www.montpellier.fr/en/daily-life/living-here/get-around/get-around-in-common-transportation/get-around-for-free",
+        "label": "Ville de Montpellier — Se déplacer gratuitement",
+        "consultedAt": "2026-12-18"
+      }
+    ],
+    "verifiedAt": "2026-12-18",
+    "publicationStatus": "published",
+    "remainingChecks": [
+      "Demande possible via l'appli M'Ticket TaM, la boutique en ligne TaM ou un Espace Mobilité : vérifier les délais."
+    ],
+    "rubric": "vie-quotidienne"
+  },
+  {
+    "id": "pass-metropole-montpellier",
+    "slug": "pass-metropole-montpellier",
+    "name": "Carte Pass Métropole",
+    "category": "Loisirs & vacances",
+    "kind": "public-service",
+    "organization": "Montpellier Méditerranée Métropole",
+    "description": "Carte gratuite qui donne des réductions sur les piscines, les musées, les sorties et l'abonnement aux médiathèques. Médiathèques gratuites si tu touches un minimum social ou si tu es demandeuse d'emploi.",
+    "audience": "Habitantes et habitants de la Métropole de Montpellier.",
+    "coverage": "Montpellier et les communes de la Métropole (Hérault).",
+    "accessConditions": "Pièce d'identité, justificatif de domicile de moins de 3 mois et photo. Demande en mairie de proximité, à l'Hôtel de Métropole, à l'Hôtel de Ville de Montpellier ou à la mairie annexe de la Mosson. Renseignements : 04 67 99 61 37.",
+    "pricing": "Carte gratuite. Exemples (juin 2026) : piscines 3,50 € au lieu de 5,30 €, Musée Fabre 6 € au lieu de 9 €, médiathèques 10 € par an au lieu de 25 €, gratuites pour les titulaires des minima sociaux et les demandeurs d'emploi.",
+    "accessLabel": "Demander la carte Pass Métropole",
+    "officialUrl": "https://montpellier.fr/en/pass-metropole-card",
+    "sources": [
+      {
+        "id": "montpellier-pass-metropole",
+        "url": "https://montpellier.fr/en/pass-metropole-card",
+        "label": "Ville de Montpellier — Carte Pass Métropole",
+        "consultedAt": "2026-12-18"
+      },
+      {
+        "id": "montpellier-bons-plans-pass-2026",
+        "url": "https://www.montpellier.fr/sites/default/files/2026-06/BON-PLAN-PASS-06-26.pdf",
+        "label": "Ville de Montpellier — Bons plans du Pass, juin 2026",
+        "consultedAt": "2026-12-18"
+      }
+    ],
+    "verifiedAt": "2026-12-18",
+    "publicationStatus": "published",
+    "remainingChecks": [
+      "Les tarifs partenaires changent régulièrement : vérifier le dernier dépliant « Bons plans du Pass »."
+    ],
+    "rubric": "vie-quotidienne"
+  },
+  {
+    "id": "mutuelle-communale-montpellier",
+    "slug": "mutuelle-communale-montpellier",
+    "name": "Mutuelle communale de Montpellier",
+    "category": "Santé & bien-être",
+    "kind": "public-service",
+    "organization": "Ville de Montpellier — CCAS",
+    "description": "Complémentaire santé à prix négocié par la Ville, ouverte aux Montpelliérains. Permanences d'information dans les quartiers.",
+    "audience": "Habitantes et habitants de Montpellier.",
+    "coverage": "Montpellier (Hérault).",
+    "accessConditions": "Réservée aux habitants de Montpellier selon la Ville. Les garanties, tarifs et organismes partenaires sont présentés lors des permanences (CCAS, Hôtel de Ville, Maisons pour tous).",
+    "pricing": "Présentée comme « à prix solidaire ». Tarifs à demander lors d'une permanence.",
+    "accessLabel": "Voir la page de la Ville",
+    "officialUrl": "https://www.montpellier.fr/en/actions/competences/health/favoriser-lacces-aux-droits-en-sante-et-aux-soins",
+    "sources": [
+      {
+        "id": "montpellier-acces-sante",
+        "url": "https://www.montpellier.fr/en/actions/competences/health/favoriser-lacces-aux-droits-en-sante-et-aux-soins",
+        "label": "Ville de Montpellier — Accès aux droits en santé",
+        "consultedAt": "2026-12-18"
+      },
+      {
+        "id": "montpellier-mutuelle-calendrier-2026",
+        "url": "https://www.montpellier.fr/sites/default/files/2026-03/Calendrier%20mutuelle%20communale%20f%C3%A9vrier%20mars%202026.pdf",
+        "label": "Ville de Montpellier — Calendrier des permanences mutuelle communale, février-mars 2026",
+        "consultedAt": "2026-12-18"
+      }
+    ],
+    "verifiedAt": "2026-12-18",
+    "publicationStatus": "published",
+    "remainingChecks": [
+      "Organisme assureur, tarifs et conditions exactes non publiés sur les pages consultées : à confirmer auprès du CCAS (04 99 52 77 00)."
+    ],
+    "rubric": "vie-quotidienne"
+  },
+  {
+    "id": "paniers-solidaires-ccas-montpellier",
+    "slug": "paniers-solidaires-ccas-montpellier",
+    "name": "Paniers solidaires et épiceries sociales — CCAS de Montpellier",
+    "category": "Bons plans",
+    "kind": "public-service",
+    "organization": "CCAS de Montpellier",
+    "description": "Paniers de fruits et légumes à 1 ou 2 € et accès aux épiceries sociales, sur orientation d'un travailleur social.",
+    "audience": "Montpelliérains en situation de précarité accompagnés par un travailleur social.",
+    "coverage": "Montpellier (Hérault).",
+    "accessConditions": "Épiceries sociales : avoir des ressources et être orienté par un travailleur social (Département, CCAS ou association). Paniers : habiter Montpellier et être accompagné par un travailleur social du CCAS. Accueil sans rendez-vous au CCAS, 125 place Thermidor, du lundi au vendredi de 8 h 30 à 12 h 30.",
+    "pricing": "Paniers à 1 ou 2 €. Épiceries sociales : prix réduits.",
+    "accessLabel": "Voir les aides alimentaires de la Ville",
+    "contactPhone": "04 99 52 77 00",
+    "officialUrl": "https://montpellier.fr/en/vie-quotidienne/vivre-ici/j-ai-besoin-d-accompagnement/i-need-help-to-eat",
+    "sources": [
+      {
+        "id": "montpellier-aide-alimentaire",
+        "url": "https://montpellier.fr/en/vie-quotidienne/vivre-ici/j-ai-besoin-d-accompagnement/i-need-help-to-eat",
+        "label": "Ville de Montpellier — J'ai besoin d'aide pour me nourrir",
+        "consultedAt": "2026-12-18"
+      }
+    ],
+    "verifiedAt": "2026-12-18",
+    "publicationStatus": "published",
+    "remainingChecks": [
+      "La page donne deux adresses pour l'Espace Ambroise Croizat (paniers) : appeler le 04 99 52 85 31 avant de s'y rendre."
+    ],
+    "rubric": "vie-quotidienne"
+  },
+  {
+    "id": "solidario-lio-occitanie",
+    "slug": "solidario-lio-occitanie",
+    "name": "SolidariO' — trains liO à prix solidaire",
+    "category": "Bons plans",
+    "kind": "public-service",
+    "organization": "Région Occitanie et SNCF Voyageurs",
+    "description": "20 trajets gratuits puis 75 % de réduction sur les trains liO pendant 6 mois.",
+    "audience": "Demandeuses d'emploi, bénéficiaires du RSA, de l'AAH ou de l'ASPA, demandeurs d'asile et bénéficiaires de la protection internationale, avec leurs enfants mineurs à charge.",
+    "coverage": "Occitanie — trains liO dans les 13 départements.",
+    "accessConditions": "Ressources inférieures à 80 % du SMIC net. Pièces : pièce d'identité, photo, justificatif de domicile de moins de 3 mois, et selon la situation une attestation France Travail ou un relevé de prestation récent. Dans l'Hérault, le Gard, l'Aude, la Lozère et les Pyrénées-Orientales, les droits arrivent sur une carte Kartatoo envoyée par courrier.",
+    "pricing": "20 trajets gratuits sur 6 mois, puis 75 % de réduction (1 € minimum par trajet).",
+    "accessLabel": "Faire la demande SolidariO'",
+    "officialUrl": "https://www.ter.sncf.com/occitanie/tarifs-cartes/carte-solidaire",
+    "sources": [
+      {
+        "id": "lio-solidario",
+        "url": "https://www.ter.sncf.com/occitanie/tarifs-cartes/carte-solidaire",
+        "label": "liO Train SNCF Occitanie — SolidariO'",
+        "consultedAt": "2026-12-18"
+      }
+    ],
+    "verifiedAt": "2026-12-18",
+    "publicationStatus": "published",
+    "remainingChecks": [
+      "Les pièces demandées varient selon la catégorie : vérifier la liste du formulaire au moment de la demande."
+    ],
+    "rubric": "vie-quotidienne"
+  },
+  {
+    "id": "gratuite-transports-haute-garonne",
+    "slug": "gratuite-transports-haute-garonne",
+    "name": "Gratuité des transports — Haute-Garonne",
+    "category": "Bons plans",
+    "kind": "public-service",
+    "organization": "Conseil départemental de la Haute-Garonne",
+    "description": "Transports gratuits sur Tisséo et liO pendant 6 mois, renouvelables, pour certaines personnes au RSA ou en recherche d'emploi.",
+    "audience": "À Toulouse et dans son agglomération : bénéficiaires du RSA socle. Ailleurs en Haute-Garonne : bénéficiaires du RSA socle et demandeurs d'emploi inscrits (catégories 1 à 3), sous conditions.",
+    "coverage": "Haute-Garonne — Toulouse (Tisséo) et réseau régional liO.",
+    "accessConditions": "Formulaire à télécharger, avec photo d'identité récente. Droits valables 6 mois, renouvellement au guichet de la gare routière de Toulouse dans les 8 jours avant l'échéance. Contact : 05 34 25 56 70.",
+    "pricing": "Gratuit.",
+    "accessLabel": "Voir la page du Département",
+    "officialUrl": "https://www.haute-garonne.fr/print/pdf/node/949",
+    "sources": [
+      {
+        "id": "haute-garonne-gratuite-transports",
+        "url": "https://www.haute-garonne.fr/print/pdf/node/949",
+        "label": "Département de la Haute-Garonne — Gratuité des transports",
+        "consultedAt": "2026-12-18"
+      },
+      {
+        "id": "haute-garonne-reglement-2025",
+        "url": "https://www.haute-garonne.fr/system/files/2025-02/Re%CC%80glement%20Gratuite%CC%81s%20Sociales%202025_v4.pdf",
+        "label": "Département de la Haute-Garonne — Règlement des gratuités sociales 2025",
+        "consultedAt": "2026-12-18"
+      }
+    ],
+    "verifiedAt": "2026-12-18",
+    "publicationStatus": "published",
+    "remainingChecks": [
+      "La page date de 2020 et renvoie au règlement 2025 : vérifier les publics éligibles dans ce règlement."
+    ],
+    "rubric": "vie-quotidienne"
+  },
+  {
+    "id": "mutuelle-communale-perpignan",
+    "slug": "mutuelle-communale-perpignan",
+    "name": "Mutuelle communale de Perpignan",
+    "category": "Santé & bien-être",
+    "kind": "public-service",
+    "organization": "Ville de Perpignan, avec MUT'COM et Rempart Mutuelle",
+    "description": "Complémentaire santé négociée par la Ville, sans condition d'âge ni de revenus, sans délai de carence ni frais d'adhésion.",
+    "audience": "Personnes qui habitent, sont propriétaires ou travaillent à Perpignan.",
+    "coverage": "Perpignan (Pyrénées-Orientales).",
+    "accessConditions": "Aucune condition d'âge ou de revenus. Adhésion directe auprès de l'organisme, conseils lors des permanences en mairies de quartier et au Point Mobile Conseil.",
+    "pricing": "Tarifs négociés, à demander à Rempart Mutuelle. Pas de frais d'adhésion, tiers payant.",
+    "accessLabel": "Lire la note de la Ville",
+    "officialUrl": "https://mairie-perpignan.fr/sites/default/files/documents/mairie-perpignan-note-de-presse-mutuelle-communale_0.pdf",
+    "sources": [
+      {
+        "id": "perpignan-mutuelle-communale",
+        "url": "https://mairie-perpignan.fr/sites/default/files/documents/mairie-perpignan-note-de-presse-mutuelle-communale_0.pdf",
+        "label": "Ville de Perpignan — Note de presse mutuelle communale, novembre 2024",
+        "consultedAt": "2026-12-18"
+      }
+    ],
+    "verifiedAt": "2026-12-18",
+    "publicationStatus": "published",
+    "remainingChecks": [
+      "Source de novembre 2024 : vérifier que le partenariat est toujours en cours et les tarifs actuels."
+    ],
+    "rubric": "vie-quotidienne"
+  },
+  {
+    "id": "mon-soutien-psy",
+    "slug": "mon-soutien-psy",
+    "name": "Mon soutien psy",
+    "category": "Santé & bien-être",
+    "kind": "public-service",
+    "organization": "Assurance Maladie",
+    "description": "Jusqu'à 12 séances par an chez une ou un psychologue partenaire, remboursées par l'Assurance Maladie, sans passer forcément par un médecin.",
+    "audience": "Toute personne dès 3 ans qui se sent anxieuse, déprimée ou mal, pour des troubles légers à modérés.",
+    "coverage": "France entière.",
+    "accessConditions": "Aucune condition de revenus. Prise de rendez-vous directe chez une ou un psychologue de l'annuaire officiel, ou orientation par un médecin ou une sage-femme. Les urgences et troubles sévères relèvent d'autres services.",
+    "pricing": "50 € la séance, remboursée à 60 % par l'Assurance Maladie, le reste par la mutuelle. Pas d'avance de frais avec la C2S ou l'AME, en ALD ou à partir du 6e mois de grossesse.",
+    "accessLabel": "Trouver une ou un psy",
+    "officialUrl": "https://monsoutienpsy.ameli.fr/",
+    "sources": [
+      {
+        "id": "info-gouv-mon-soutien-psy",
+        "url": "https://www.info.gouv.fr/actualite/mon-soutien-psy-12-seances-remboursees-par-an",
+        "label": "info.gouv.fr — Mon soutien psy : 12 séances remboursées",
+        "consultedAt": "2026-12-18"
+      }
+    ],
+    "verifiedAt": "2026-12-18",
+    "publicationStatus": "published",
+    "remainingChecks": [],
+    "rubric": "vie-quotidienne"
+  },
+  {
+    "id": "aide-vacances-familles-caf-herault",
+    "slug": "aide-vacances-familles-caf-herault",
+    "name": "Aide aux vacances familles (AVF) — Caf de l'Hérault",
+    "category": "Loisirs & vacances",
+    "kind": "public-service",
+    "organization": "Caf de l'Hérault",
+    "description": "Jusqu'à 800 € pour un séjour de 3 à 8 jours dans un village vacances ou un camping labellisé VACAF.",
+    "audience": "Allocataires de la Caf de l'Hérault avec un quotient familial de 1 000 € ou moins.",
+    "coverage": "Hérault — séjours partout en France dans un centre labellisé VACAF.",
+    "accessConditions": "Quotient familial de 1 000 € ou moins, percevoir une prestation Caf, ne pas avoir utilisé l'aide l'année précédente. Notification par mail et dans l'appli Caf-Mon compte à partir de mi-février. Séjour pendant les vacances scolaires de la zone C, réservé par le centre sur vacaf.org.",
+    "pricing": "Aide plafonnée à 800 €, selon le quotient familial. Une aide au transport peut s'ajouter sous conditions.",
+    "accessLabel": "Voir l'aide sur caf.fr",
+    "officialUrl": "https://caf.fr/allocataires/caf-de-l-herault/offre-de-service/vie-personnelle/vacances-et-loisirs/l-aide-aux-vacances-familles-avf",
+    "sources": [
+      {
+        "id": "caf34-avf",
+        "url": "https://caf.fr/allocataires/caf-de-l-herault/offre-de-service/vie-personnelle/vacances-et-loisirs/l-aide-aux-vacances-familles-avf",
+        "label": "Caf de l'Hérault — Aide aux vacances familles",
+        "consultedAt": "2026-12-18"
+      }
+    ],
+    "verifiedAt": "2026-12-18",
+    "publicationStatus": "published",
+    "remainingChecks": [
+      "Conditions publiées pour 2026 : vérifier la mise à jour 2027 en début d'année.",
+      "Aides dans la limite des fonds disponibles."
+    ],
+    "rubric": "vie-quotidienne"
+  },
+  {
+    "id": "ressourcerie-coeur-herault",
+    "slug": "ressourcerie-coeur-herault",
+    "name": "Ressourcerie du Cœur d'Hérault",
+    "category": "Bons plans",
+    "kind": "association",
+    "organization": "GAMMES",
+    "description": "Meubles, électroménager, vêtements, vaisselle, déco, livres et puériculture de seconde main à petits prix.",
+    "audience": "Tout public.",
+    "coverage": "Hérault — Saint-André-de-Sangonis (ZAC La Garrigue), Cœur d'Hérault.",
+    "accessConditions": "Accès libre en boutique. Dépôts d'objets sur appel.",
+    "pricing": "Prix de seconde main, variables selon l'objet.",
+    "accessLabel": "Voir la fiche",
+    "contactPhone": "04 99 91 20 42",
+    "officialUrl": "https://www.herault-tourisme.com/fr/fiche/commerces-et-services/ressourcerie-et-conciergerie-du-coeur-d-herault-saint-andre-de-sangonis_TFOL6613LAR034V51JJPE",
+    "sources": [
+      {
+        "id": "herault-tourisme-ressourcerie-coeur-herault",
+        "url": "https://www.herault-tourisme.com/fr/fiche/commerces-et-services/ressourcerie-et-conciergerie-du-coeur-d-herault-saint-andre-de-sangonis_TFOL6613LAR034V51JJPE",
+        "label": "Hérault Tourisme — Ressourcerie et Conciergerie du Cœur d'Hérault",
+        "consultedAt": "2026-12-18"
+      }
+    ],
+    "verifiedAt": "2026-12-18",
+    "publicationStatus": "published",
+    "remainingChecks": [
+      "Horaires d'ouverture non publiés : appeler avant de s'y rendre."
+    ],
+    "rubric": "vie-quotidienne"
+  },
+  {
+    "id": "too-good-to-go",
+    "slug": "too-good-to-go",
+    "name": "Too Good To Go — paniers anti-gaspi",
+    "category": "Bons plans",
+    "kind": "private-platform",
+    "organization": "Too Good To Go",
+    "description": "Appli pour récupérer à prix réduit les invendus du jour des boulangeries, supermarchés et restos près de chez toi.",
+    "audience": "Tout public.",
+    "coverage": "Service en ligne, France entière selon les commerces partenaires.",
+    "accessConditions": "Appli gratuite. Réserver et payer un « Panier Surprise » dans l'appli, puis le récupérer sur le créneau indiqué.",
+    "pricing": "Appli gratuite. Prix des paniers fixé par chaque commerce, inférieur à la valeur des produits.",
+    "accessLabel": "Découvrir l'appli",
+    "officialUrl": "https://www.toogoodtogo.com/fr/how-to-collect-too-good-to-go",
+    "sources": [
+      {
+        "id": "toogoodtogo-fonctionnement",
+        "url": "https://www.toogoodtogo.com/fr/how-to-collect-too-good-to-go",
+        "label": "Too Good To Go — Comment récupérer son panier",
+        "consultedAt": "2026-12-18"
+      }
+    ],
+    "verifiedAt": "2026-12-18",
+    "publicationStatus": "published",
+    "remainingChecks": [
+      "Le contenu du panier n'est pas connu à l'avance."
+    ],
+    "rubric": "vie-quotidienne",
+    "allowFavorite": true
+  },
+  {
+    "id": "maison-des-femmes-montpellier",
+    "slug": "maison-des-femmes-montpellier",
+    "name": "Maison des femmes Agnès McLaren",
+    "category": "Santé & bien-être",
+    "kind": "association",
+    "organization": "Association Maison des femmes Agnès McLaren, avec le CHU de Montpellier",
+    "description": "Lieu d'accueil confidentiel pour les femmes victimes de toutes formes de violences : soins, accompagnement social et juridique au même endroit.",
+    "audience": "Femmes victimes de violences, quelles qu'elles soient.",
+    "coverage": "Montpellier (Hérault).",
+    "accessConditions": "Accueil confidentiel et sécurisé. Contacter le secrétariat pour un premier rendez-vous. En cas de danger immédiat : 17 ou 114 par SMS.",
+    "pricing": "Non précisé sur les pages consultées. Activité médicale assurée par le CHU.",
+    "accessLabel": "Voir la page du CHU",
+    "contactPhone": "04 67 33 48 83",
+    "officialUrl": "https://www.chu-montpellier.fr/fr/mdf",
+    "sources": [
+      {
+        "id": "jeveuxaider-maison-des-femmes-mclaren",
+        "url": "https://www.jeveuxaider.gouv.fr/organisations/28873-maison-des-femmes-agnes-mclaren",
+        "label": "JeVeuxAider.gouv.fr — Maison des femmes Agnès McLaren",
+        "consultedAt": "2026-12-18"
+      }
+    ],
+    "verifiedAt": "2026-12-18",
+    "publicationStatus": "published",
+    "remainingChecks": [
+      "Adresse, horaires et gratuité à confirmer sur la page du CHU."
+    ],
+    "rubric": "vie-quotidienne"
   }
 ]
