@@ -427,6 +427,19 @@ test("published services are sourced and kept separate from administrative aids"
   assert.ok(!canPublishService({ ...dating, category: "Emploi" }));
 });
 
+test("aids moved out of Vie quotidienne are published in the aid catalogue only", async () => {
+  const catalogue = await readJson("src/data/catalogue.json");
+  const review = await readJson("src/data/review.json");
+  const services = await readJson("src/data/services.json");
+  for (const id of ["vacaf", "lio-solidario-occitanie", "haute-garonne-gratuite-transports", "ccas-montpellier-paniers-epiceries"]) {
+    const aid = catalogue.find((item) => item.id === id);
+    assert.ok(aid, `${id} missing from catalogue`);
+    assert.ok(canPublishInformation(aid, review[id]), `${id} must meet the information gate`);
+    assert.equal(review[id].procedurePublicationStatus, "pending");
+  }
+  for (const id of ["aide-vacances-familles-caf-herault", "solidario-lio-occitanie", "gratuite-transports-haute-garonne", "paniers-solidaires-ccas-montpellier"]) assert.ok(!services.some((service) => service.id === id));
+});
+
 test("source registry preserves prior evidence and reports current regional review totals", async () => {
   const registry = await readJson("src/data/source-registry.json");
   const qualifications = await readJson("src/data/imports/occitanie/normalized/qualifications.json");

@@ -121,12 +121,12 @@
   },
   {
     "id": "vacaf",
-    "name": "Aide aux vacances en famille (AVF)",
+    "name": "Aide aux vacances familles (AVF) — Caf de l'Hérault",
     "category": "Loisirs",
     "zone": "34",
-    "org": "CAF de l’Hérault",
-    "description": "Un soutien possible pour certains séjours en famille dans des structures labellisées, selon les droits ouverts par la CAF.",
-    "when": "Conditions de l’action sociale CAF, quotient familial et notification éventuelle.",
+    "org": "Caisse d'Allocations familiales de l'Hérault",
+    "description": "Jusqu'à 800 € pour un séjour en famille de 3 à 8 jours dans un village vacances ou un camping labellisé VACAF, pendant les vacances scolaires.",
+    "when": "Allocataires de la Caf de l'Hérault avec un quotient familial de 1 000 € ou moins, qui touchent une prestation Caf et n'ont pas utilisé l'aide l'année précédente.",
     "steps": [
       "Consulter les critères annuels de la CAF de l’Hérault.",
       "Vérifier dans ton espace CAF si une aide VACAF t’a été attribuée.",
@@ -977,5 +977,38 @@
       "Après réception du contrat signé et de la facture conforme au devis, la Caf règle directement le professionnel."
     ],
     "url": "https://www.caf.fr/allocataires/caf-de-la-haute-garonne/actualites-departementales/le-pret-mobilite-vehicule-une-solution-pour-alleger-vos-depenses-de-reparation"
+  },
+  {
+    "id": "lio-solidario-occitanie",
+    "steps": [],
+    "name": "SolidariO' — trains liO à prix solidaire",
+    "category": "Mobilité",
+    "zone": "regional",
+    "org": "Région Occitanie et SNCF Voyageurs",
+    "description": "20 trajets gratuits puis 75 % de réduction sur les trains liO pendant 6 mois.",
+    "when": "Demandeuses d'emploi, bénéficiaires du RSA, de l'AAH ou de l'ASPA, demandeurs d'asile et bénéficiaires de la protection internationale, avec des ressources inférieures à 80 % du SMIC net.",
+    "url": "https://www.ter.sncf.com/occitanie/tarifs-cartes/carte-solidaire"
+  },
+  {
+    "id": "haute-garonne-gratuite-transports",
+    "steps": [],
+    "name": "Gratuité des transports — Haute-Garonne",
+    "category": "Mobilité",
+    "zone": "31",
+    "org": "Conseil départemental de la Haute-Garonne",
+    "description": "Transports gratuits sur Tisséo et liO pendant 6 mois renouvelables pour certaines personnes au RSA ou en recherche d'emploi.",
+    "when": "À Toulouse et dans l'agglomération : bénéficiaires du RSA socle. Ailleurs en Haute-Garonne : bénéficiaires du RSA socle et demandeurs d'emploi inscrits en catégories 1 à 3, sous conditions.",
+    "url": "https://www.haute-garonne.fr/print/pdf/node/949"
+  },
+  {
+    "id": "ccas-montpellier-paniers-epiceries",
+    "steps": [],
+    "name": "Paniers solidaires et épiceries sociales — CCAS de Montpellier",
+    "category": "Revenus",
+    "zone": "34",
+    "org": "CCAS de Montpellier",
+    "description": "Paniers de fruits et légumes à 1 ou 2 € et accès aux épiceries sociales, sur orientation d'un travailleur social.",
+    "when": "Montpelliérains en situation de précarité accompagnés par un travailleur social.",
+    "url": "https://montpellier.fr/en/vie-quotidienne/vivre-ici/j-ai-besoin-d-accompagnement/i-need-help-to-eat"
   }
 ]
