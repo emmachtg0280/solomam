@@ -884,26 +884,101 @@
     "procedurePublicationStatus": "pending"
   },
   "vacaf": {
-    "publicationStatus": "pending",
-    "reviewedAt": "2026-11-23",
-    "currentForPeriod": "campagne 2026 seulement",
+    "publicationStatus": "published",
+    "reviewedAt": "2026-12-18",
+    "currentForPeriod": "Page officielle consultée le 2026-12-18.",
     "eligibilityRulesReady": false,
     "testCases": 0,
     "notes": [
       "Pour l'AVF Hérault 2026, QF de janvier ≤ 1 000 €, notification individuelle, durée 3 à 8 jours consécutifs, structure VACAF; le barème est annuel et les aides dépendent des fonds disponibles.",
-      "La fiche ne peut pas être publiée comme règle permanente; renouveler la campagne et vérifier modalités de réservation et pièces chaque année."
+      "La fiche ne peut pas être publiée comme règle permanente; renouveler la campagne et vérifier modalités de réservation et pièces chaque année.",
+      "Vérifier les conditions 2027 en début d'année."
     ],
-    "sources": [
+    "sources": [],
+    "informationPublicationStatus": "verified",
+    "informationVerifiedAt": "2026-12-18",
+    "procedurePublicationStatus": "pending",
+    "applicationUrl": "https://caf.fr/allocataires/caf-de-l-herault/offre-de-service/vie-personnelle/vacances-et-loisirs/l-aide-aux-vacances-familles-avf",
+    "factSources": [
       {
-        "label": "CAF Hérault — Aide aux vacances familles 2026",
+        "id": "caf34-avf-2026",
+        "label": "Caf de l'Hérault — Aide aux vacances familles",
         "url": "https://caf.fr/allocataires/caf-de-l-herault/offre-de-service/vie-personnelle/vacances-et-loisirs/l-aide-aux-vacances-familles-avf",
         "kind": "official-guidance",
-        "consultedAt": "2026-11-23"
+        "consultedAt": "2026-12-18",
+        "pageVerifiedAt": null
       }
     ],
-    "informationPublicationStatus": "pending",
-    "informationVerifiedAt": null,
-    "procedurePublicationStatus": "pending"
+    "facts": [
+      {
+        "field": "current_status",
+        "status": "verified",
+        "value": "Aide publiée par la Caf de l'Hérault pour 2026, dans la limite des fonds disponibles.",
+        "sourceIds": [
+          "caf34-avf-2026"
+        ],
+        "validFor": "Page Caf consultée le 18-12-2026"
+      },
+      {
+        "field": "territory",
+        "status": "verified",
+        "value": "Allocataires de la Caf de l'Hérault; séjour dans un centre labellisé VACAF partout en France.",
+        "sourceIds": [
+          "caf34-avf-2026"
+        ],
+        "validFor": "Page Caf consultée le 18-12-2026"
+      },
+      {
+        "field": "audience",
+        "status": "verified",
+        "value": "Allocataires avec un quotient familial de 1 000 € ou moins, percevant une prestation Caf (ainsi que conjoint et enfants de moins de 20 ans au 1er janvier 2026).",
+        "sourceIds": [
+          "caf34-avf-2026"
+        ],
+        "validFor": "Conditions 2026"
+      },
+      {
+        "field": "core_conditions",
+        "status": "verified",
+        "value": "Ne pas avoir utilisé l'aide en 2025. Séjour de 3 à 8 jours consécutifs, en un ou deux séjours, pendant les vacances scolaires de la zone C, dans un centre labellisé VACAF. Notification par mail et dans l'appli Caf-Mon compte à partir de mi-février.",
+        "sourceIds": [
+          "caf34-avf-2026"
+        ],
+        "validFor": "Conditions 2026"
+      },
+      {
+        "field": "amount",
+        "status": "verified",
+        "value": "Aide plafonnée à 800 €, montant selon le quotient familial. Une aide au transport peut s'ajouter sous conditions.",
+        "sourceIds": [
+          "caf34-avf-2026"
+        ],
+        "validFor": "Conditions 2026"
+      }
+    ],
+    "applicationProcedure": {
+      "status": "partial",
+      "steps": [],
+      "followUp": {
+        "status": "unverified",
+        "text": "À vérifier avec l'organisme.",
+        "sourceIds": [
+          "caf34-avf-2026"
+        ]
+      },
+      "renewal": {
+        "status": "unverified",
+        "text": "À vérifier.",
+        "sourceIds": [
+          "caf34-avf-2026"
+        ]
+      },
+      "portalUrl": null,
+      "competentOrganization": "Caisse d'Allocations familiales de l'Hérault",
+      "remainingChecks": [
+        "Vérifier les conditions 2027 en début d'année."
+      ]
+    }
   },
   "carte": {
     "publicationStatus": "pending",
@@ -8900,6 +8975,308 @@
     "notes": [
       "Fiche d’information publiée après vérification des faits essentiels; la procédure de demande reste partielle.",
       "Les faits publiés proviennent de la page Caf datée du 15 juillet 2026. Le RIAS 2026 est mentionné sur le site professionnel Caf, mais le document lié via Calaméo n’a pas pu être ouvert; aucun fait n’en est extrapolé."
+    ]
+  },
+  "lio-solidario-occitanie": {
+    "informationPublicationStatus": "verified",
+    "informationVerifiedAt": "2026-12-18",
+    "publicationStatus": "published",
+    "procedurePublicationStatus": "pending",
+    "reviewedAt": "2026-12-18",
+    "applicationUrl": "https://www.ter.sncf.com/occitanie/tarifs-cartes/carte-solidaire",
+    "currentForPeriod": "Page officielle consultée le 2026-12-18.",
+    "eligibilityRulesReady": false,
+    "testCases": 0,
+    "sources": [],
+    "factSources": [
+      {
+        "id": "lio-solidario-2026",
+        "label": "liO Train SNCF Occitanie — SolidariO'",
+        "url": "https://www.ter.sncf.com/occitanie/tarifs-cartes/carte-solidaire",
+        "kind": "official-guidance",
+        "consultedAt": "2026-12-18",
+        "pageVerifiedAt": null
+      }
+    ],
+    "facts": [
+      {
+        "field": "current_status",
+        "status": "verified",
+        "value": "Tarif solidaire régional en vigueur sur liO Train.",
+        "sourceIds": [
+          "lio-solidario-2026"
+        ],
+        "validFor": "Page liO consultée le 18-12-2026"
+      },
+      {
+        "field": "territory",
+        "status": "verified",
+        "value": "Trains liO dans les 13 départements d'Occitanie.",
+        "sourceIds": [
+          "lio-solidario-2026"
+        ],
+        "validFor": "Page liO consultée le 18-12-2026"
+      },
+      {
+        "field": "audience",
+        "status": "verified",
+        "value": "Demandeurs d'emploi, bénéficiaires du RSA, de l'ASPA ou de l'AAH, demandeurs d'asile et bénéficiaires de la protection internationale, ainsi que leurs enfants mineurs à charge.",
+        "sourceIds": [
+          "lio-solidario-2026"
+        ],
+        "validFor": "Page liO consultée le 18-12-2026"
+      },
+      {
+        "field": "core_conditions",
+        "status": "verified",
+        "value": "Ressources inférieures à 80 % du SMIC net. Dans l'Hérault, le Gard, l'Aude, la Lozère et les Pyrénées-Orientales, les droits sont chargés sur une carte Kartatoo envoyée par courrier; ailleurs, sur une carte Pastel en gare.",
+        "sourceIds": [
+          "lio-solidario-2026"
+        ],
+        "validFor": "Page liO consultée le 18-12-2026"
+      },
+      {
+        "field": "amount",
+        "status": "verified",
+        "value": "20 trajets gratuits valables 6 mois, puis 75 % de réduction pendant 6 mois (1 € minimum par trajet).",
+        "sourceIds": [
+          "lio-solidario-2026"
+        ],
+        "validFor": "Page liO consultée le 18-12-2026"
+      },
+      {
+        "field": "documents",
+        "status": "verified",
+        "value": "Pièce d'identité, photo, justificatif de domicile de moins de 3 mois et, selon la situation, attestation France Travail ou relevé de prestation récent.",
+        "sourceIds": [
+          "lio-solidario-2026"
+        ],
+        "validFor": "Page liO consultée le 18-12-2026"
+      }
+    ],
+    "applicationProcedure": {
+      "status": "partial",
+      "steps": [],
+      "followUp": {
+        "status": "unverified",
+        "text": "À vérifier avec l'organisme.",
+        "sourceIds": [
+          "lio-solidario-2026"
+        ]
+      },
+      "renewal": {
+        "status": "unverified",
+        "text": "À vérifier.",
+        "sourceIds": [
+          "lio-solidario-2026"
+        ]
+      },
+      "portalUrl": null,
+      "competentOrganization": "Région Occitanie et SNCF Voyageurs",
+      "remainingChecks": [
+        "Les pièces varient selon la catégorie : vérifier le formulaire au moment de la demande."
+      ]
+    },
+    "notes": [
+      "Les pièces varient selon la catégorie : vérifier le formulaire au moment de la demande."
+    ]
+  },
+  "haute-garonne-gratuite-transports": {
+    "informationPublicationStatus": "verified",
+    "informationVerifiedAt": "2026-12-18",
+    "publicationStatus": "published",
+    "procedurePublicationStatus": "pending",
+    "reviewedAt": "2026-12-18",
+    "applicationUrl": "https://www.haute-garonne.fr/print/pdf/node/949",
+    "currentForPeriod": "Page officielle consultée le 2026-12-18.",
+    "eligibilityRulesReady": false,
+    "testCases": 0,
+    "sources": [],
+    "factSources": [
+      {
+        "id": "haute-garonne-gratuite-transports-page",
+        "label": "Département de la Haute-Garonne — Gratuité des transports",
+        "url": "https://www.haute-garonne.fr/print/pdf/node/949",
+        "kind": "official-guidance",
+        "consultedAt": "2026-12-18",
+        "pageVerifiedAt": null
+      },
+      {
+        "id": "haute-garonne-reglement-gratuites-2025",
+        "label": "Département de la Haute-Garonne — Règlement des gratuités sociales 2025",
+        "url": "https://www.haute-garonne.fr/system/files/2025-02/Re%CC%80glement%20Gratuite%CC%81s%20Sociales%202025_v4.pdf",
+        "kind": "official-guidance",
+        "consultedAt": "2026-12-18",
+        "pageVerifiedAt": null
+      }
+    ],
+    "facts": [
+      {
+        "field": "current_status",
+        "status": "verified",
+        "value": "Aide départementale; la page renvoie au règlement des gratuités sociales 2025.",
+        "sourceIds": [
+          "haute-garonne-gratuite-transports-page"
+        ],
+        "validFor": "Page consultée le 18-12-2026, règlement daté de 2025"
+      },
+      {
+        "field": "territory",
+        "status": "verified",
+        "value": "Haute-Garonne : réseau Tisséo et réseau régional liO.",
+        "sourceIds": [
+          "haute-garonne-gratuite-transports-page"
+        ],
+        "validFor": "Page consultée le 18-12-2026"
+      },
+      {
+        "field": "audience",
+        "status": "verified",
+        "value": "Dans le périmètre des transports urbains de Toulouse : bénéficiaires du RSA socle (et certains CUI/CDDI). Hors de ce périmètre : bénéficiaires du RSA socle, demandeurs d'emploi catégories 1 à 3, stagiaires catégorie 4, titulaires d'un CSP, CUI ou CDDI sous conditions.",
+        "sourceIds": [
+          "haute-garonne-gratuite-transports-page"
+        ],
+        "validFor": "Page consultée le 18-12-2026"
+      },
+      {
+        "field": "core_conditions",
+        "status": "verified",
+        "value": "Formulaire à télécharger avec photo d'identité récente. Droits valables 6 mois, renouvelables au guichet de la gare routière de Toulouse dans les 8 jours avant l'échéance. Contact : 05 34 25 56 70.",
+        "sourceIds": [
+          "haute-garonne-gratuite-transports-page"
+        ],
+        "validFor": "Page consultée le 18-12-2026"
+      },
+      {
+        "field": "amount",
+        "status": "verified",
+        "value": "Gratuité totale pendant 6 mois.",
+        "sourceIds": [
+          "haute-garonne-gratuite-transports-page"
+        ],
+        "validFor": "Page consultée le 18-12-2026"
+      }
+    ],
+    "applicationProcedure": {
+      "status": "partial",
+      "steps": [],
+      "followUp": {
+        "status": "unverified",
+        "text": "À vérifier avec l'organisme.",
+        "sourceIds": [
+          "haute-garonne-gratuite-transports-page"
+        ]
+      },
+      "renewal": {
+        "status": "unverified",
+        "text": "À vérifier.",
+        "sourceIds": [
+          "haute-garonne-gratuite-transports-page"
+        ]
+      },
+      "portalUrl": null,
+      "competentOrganization": "Conseil départemental de la Haute-Garonne",
+      "remainingChecks": [
+        "La page date de 2020 : vérifier les publics dans le règlement 2025."
+      ]
+    },
+    "notes": [
+      "La page date de 2020 : vérifier les publics dans le règlement 2025."
+    ]
+  },
+  "ccas-montpellier-paniers-epiceries": {
+    "informationPublicationStatus": "verified",
+    "informationVerifiedAt": "2026-12-18",
+    "publicationStatus": "published",
+    "procedurePublicationStatus": "pending",
+    "reviewedAt": "2026-12-18",
+    "applicationUrl": "https://montpellier.fr/en/vie-quotidienne/vivre-ici/j-ai-besoin-d-accompagnement/i-need-help-to-eat",
+    "currentForPeriod": "Page officielle consultée le 2026-12-18.",
+    "eligibilityRulesReady": false,
+    "testCases": 0,
+    "sources": [],
+    "factSources": [
+      {
+        "id": "montpellier-aide-alimentaire-2026",
+        "label": "Ville de Montpellier — J'ai besoin d'aide pour me nourrir",
+        "url": "https://montpellier.fr/en/vie-quotidienne/vivre-ici/j-ai-besoin-d-accompagnement/i-need-help-to-eat",
+        "kind": "official-guidance",
+        "consultedAt": "2026-12-18",
+        "pageVerifiedAt": null
+      }
+    ],
+    "facts": [
+      {
+        "field": "current_status",
+        "status": "verified",
+        "value": "Dispositifs présentés par la Ville de Montpellier et son CCAS.",
+        "sourceIds": [
+          "montpellier-aide-alimentaire-2026"
+        ],
+        "validFor": "Page consultée le 18-12-2026"
+      },
+      {
+        "field": "territory",
+        "status": "verified",
+        "value": "Montpellier.",
+        "sourceIds": [
+          "montpellier-aide-alimentaire-2026"
+        ],
+        "validFor": "Page consultée le 18-12-2026"
+      },
+      {
+        "field": "audience",
+        "status": "verified",
+        "value": "Habitants de Montpellier en situation de précarité, accompagnés par un travailleur social.",
+        "sourceIds": [
+          "montpellier-aide-alimentaire-2026"
+        ],
+        "validFor": "Page consultée le 18-12-2026"
+      },
+      {
+        "field": "core_conditions",
+        "status": "verified",
+        "value": "Épiceries sociales : avoir des ressources et être orienté par un travailleur social (Département, CCAS ou association); sans ressources, orientation vers les distributions gratuites. Paniers : habiter Montpellier et être accompagné par un travailleur social du CCAS. Accueil sans rendez-vous au CCAS, 125 place Thermidor, du lundi au vendredi de 8 h 30 à 12 h 30 (04 99 52 77 00).",
+        "sourceIds": [
+          "montpellier-aide-alimentaire-2026"
+        ],
+        "validFor": "Page consultée le 18-12-2026"
+      },
+      {
+        "field": "amount",
+        "status": "verified",
+        "value": "Paniers de fruits et légumes à 1 ou 2 €.",
+        "sourceIds": [
+          "montpellier-aide-alimentaire-2026"
+        ],
+        "validFor": "Page consultée le 18-12-2026"
+      }
+    ],
+    "applicationProcedure": {
+      "status": "partial",
+      "steps": [],
+      "followUp": {
+        "status": "unverified",
+        "text": "À vérifier avec l'organisme.",
+        "sourceIds": [
+          "montpellier-aide-alimentaire-2026"
+        ]
+      },
+      "renewal": {
+        "status": "unverified",
+        "text": "À vérifier.",
+        "sourceIds": [
+          "montpellier-aide-alimentaire-2026"
+        ]
+      },
+      "portalUrl": null,
+      "competentOrganization": "CCAS de Montpellier",
+      "remainingChecks": [
+        "La page donne deux adresses pour l'Espace Ambroise Croizat : appeler le 04 99 52 85 31 avant de s'y rendre."
+      ]
+    },
+    "notes": [
+      "La page donne deux adresses pour l'Espace Ambroise Croizat : appeler le 04 99 52 85 31 avant de s'y rendre."
     ]
   }
 }
